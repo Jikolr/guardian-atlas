@@ -38,8 +38,51 @@ jobs:
         run: python sanitize_public_exports.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
+        id: upload
         with:
           path: dist
-      - name: Deploy website
+      - name: Deploy the uploaded Pages artifact
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v8
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const artifactId = Number(process.env.ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifactId) || artifactId <= 0) {
+              throw new Error('The Pages upload did not return a valid artifact ID.');
+            }
+            core.info(`Deploying uploaded artifact ${artifactId}`);
+            const { data } = await github.rest.repos.createPagesDeployment({
+              ...context.repo,
+              artifact_id: artifactId,
+              pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            });
+            core.setOutput('deployment_id', data.id || context.sha);
+            core.setOutput('page_url', data.page_url);
+      - name: Wait for Pages to finish publishing
+        id: watch
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_ID: ${{ steps.deployment.outputs.deployment_id }}
+        run: |
+          while true; do
+            if status=$(gh api "repos/$GITHUB_REPOSITORY/pages/deployments/$DEPLOYMENT_ID" --jq '.status'); then
+              echo "Pages deployment $DEPLOYMENT_ID reports $status"
+              case "$status" in
+                succeed) exit 0 ;;
+                deployment_failed|deployment_content_failed|deployment_cancelled|deployment_lost)
+                  echo "terminal=true" >> "$GITHUB_OUTPUT"
+                  exit 1 ;;
+              esac
+            fi
+            sleep 10
+          done
+      - name: Cancel an interrupted Pages deployment
+        if: ${{ (cancelled() || failure()) && steps.deployment.outputs.deployment_id != '' && steps.watch.outputs.terminal != 'true' && steps.watch.outcome != 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_ID: ${{ steps.deployment.outputs.deployment_id }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/deployments/$DEPLOYMENT_ID/cancel"
