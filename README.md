@@ -91,7 +91,7 @@ The [file browser](https://jikolr.github.io/guardian-atlas/files.html) separates
 
 ![Download an archive, open it locally, then save an individual file](dist/help-assets/downloads.svg)
 
-1. For Global 3.58.0, use the ZIPs in the capture’s `packs/` folder. Choose **Published archives** to browse the earlier release and download its ZIPs from GitHub.
+1. Select a file, then choose **Download containing archive** to download its Global 3.58.0 ZIP from GitHub.
 2. Return to the file browser and use **Open downloaded archives** to select that ZIP. It stays on your device; nothing is uploaded.
 3. Select the file again and click **Download this file**. The website checks the file before saving it.
 
@@ -127,7 +127,7 @@ The catalogs and maps can be large. Wait for the loading message to finish befor
 - 30,823 available graphic previews, with images linked to hundreds of hero records and thousands of monster, NPC and item entries.
 - 1,988 interactive maps in this capture, 23 decoded legacy maps and one incomplete test map.
 - 7,134 current Lua sources and 25 historical paths, plus game metadata, events and extraction evidence.
-- 37 verified local Global 3.58.0 archive ZIPs. The file browser also offers the published 3.57.0 archives.
+- 37 verified Global 3.58.0 archive ZIPs containing 15,952 original files and 9,290 decoded files. [Download the game-file archives](https://github.com/Jikolr/guardian-atlas/releases/tag/game-files-3.58.0-snapshot).
 
 This is an unofficial offline archive, not a live game database. Local account settings and analytics are excluded. “Unencrypted” describes a file format; it does not mean public domain.
 
