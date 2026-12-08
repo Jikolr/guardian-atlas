@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import re
+import shutil
 import zipfile
 
 
@@ -65,6 +66,7 @@ def main():
     p.add_argument('--library', type=Path)
     p.add_argument('--download-base', default='/downloads/hero-illustrations/')
     p.add_argument('--skip-packs', action='store_true')
+    p.add_argument('--local-downloads', action='store_true', help='Copy prepared PNGs and ZIPs to a site-relative download base')
     args = p.parse_args()
     if args.library:
         import sys
@@ -73,13 +75,21 @@ def main():
     work, dist = args.work.resolve(), args.dist.resolve()
     base, renders = read(work / 'catalog-base.json'), read(work / 'render-manifest.json')
     version = base['version']
+    local = None
+    if args.local_downloads:
+        prefix = Path(args.download_base)
+        local = (dist / prefix).resolve()
+        if prefix.is_absolute() or ':' in args.download_base or local == dist or not local.is_relative_to(dist):
+            p.error('--local-downloads needs a download base inside the site')
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Invalid captured game version')
     if renders['errors']:
         raise ValueError('Resolve all rendering errors before building the public collection.')
     labels = {row['id']: row for row in base['illustrations']}
-    rendered = list(renders['illustrations'].values())
-    missing = set(labels) - {row['illustrationId'] for row in rendered}
+    reused = [label for label in labels.values() if label.get('reused')]
+    rendered = [row for row in renders['illustrations'].values() if row['illustrationId'] in labels
+                and not labels[row['illustrationId']].get('reused')]
+    missing = set(labels) - {row['illustrationId'] for row in rendered} - {row['id'] for row in reused}
     if missing:
         raise ValueError('Missing illustration renders: ' + ', '.join(sorted(missing)))
     release = work / 'release'
@@ -111,6 +121,10 @@ def main():
 
     for number, row in enumerate(sorted(rendered, key=lambda row: row['id']), 1):
         label = labels[row['illustrationId']]
+        source_hash = label['provenance']['sourceSha256']
+        if (row['sourceSha256'] != source_hash
+                or row['contentHash'] != (label['provenance'].get('contentSha256') or source_hash)):
+            raise ValueError('Render inputs changed for ' + row['id'] + '. Run the renderer again.')
         entry = {key: value for key, value in label.items() if key not in ('rigs', 'provenance')}
         entry.update(id=row['id'], status='ready', files={}, skin=row['skin'], animation=row['animation'], time=row['time'])
         entry['notes'] = list(entry.get('notes', []))
@@ -151,7 +165,22 @@ def main():
         finish_row(prepared)
     encoder.shutdown()
     write(cache_path, cache)
-    packs = []
+    for label in reused:
+        for old in label['reused']:
+            for file in old['files'].values():
+                if not (dist / file['preview']).is_file():
+                    raise ValueError('Missing preview for reused illustration: ' + file['preview'])
+            entry = {**old, **{k: v for k, v in label.items()
+                               if k not in ('id', 'status', 'variant', 'notes', 'provenance', 'reused')}}
+            entry['variant'] = label['variant'] + (' · ' + old['skin'] if old['skin'] != 'default' else '')
+            entry['provenance'] = {**old['provenance'], **label['provenance']}
+            entry['notes'] = list(label['notes'])
+            if old['files'].get('effectsOnly'):
+                entry['notes'].extend(note for note in old['notes'] if note.startswith('Effects use PNG alpha'))
+            entries.append(entry)
+    entries.sort(key=lambda entry: entry['id'])
+    packs = [dict(pack, label=pack['label'] if pack.get('version') else base['previousVersion'] + ' · ' + pack['label'],
+                  version=pack.get('version', base.get('previousVersion'))) for pack in base.get('previousPacks', [])]
     pack_labels = {'character': 'All character PNGs', 'effects': 'All illustrations with effects', 'effectsOnly': 'All separate effects'}
     if not args.skip_packs:
         for key, files in groups.items():
@@ -177,8 +206,14 @@ def main():
                         raise ValueError('ZIP verification failed: ' + name)
                 size = archive.stat().st_size
                 assets[name] = {'name': name, 'path': name, 'bytes': size, 'sha256': digest(archive)}
-                packs.append({'label': pack_labels[key] + (f' · part {part}' if suffix else ''), 'filename': name, 'url': args.download_base.rstrip('/') + '/' + name, 'bytes': size, 'sha256': assets[name]['sha256'], 'count': len(chunk)})
-    summary = {**base.get('summary', {}), 'illustrations': len(entries), 'pngs': len(validation), 'pngBytes': sum(a['bytes'] for a in assets.values() if a['name'].endswith('.png')), 'previewsBytes': sum(path.stat().st_size for path in previews.glob('*.webp'))}
+                label = version + ' additions · ' + key if reused else pack_labels[key]
+                packs.append({'label': label + (f' · part {part}' if suffix else ''), 'filename': name, 'url': args.download_base.rstrip('/') + '/' + name, 'bytes': size, 'sha256': assets[name]['sha256'], 'count': len(chunk)})
+    if local is not None:
+        local.mkdir(parents=True, exist_ok=True)
+        for name in assets:
+            shutil.copyfile(release / name, local / name)
+    files = [file for entry in entries for file in entry['files'].values()]
+    summary = {**base.get('summary', {}), 'illustrations': len(entries), 'pngs': len(files), 'pngBytes': sum(file['bytes'] for file in files), 'previewsBytes': sum((dist / name).stat().st_size for name in {f['preview'] for f in files})}
     catalog = {'version': base['version'], 'summary': summary, 'packs': packs, 'illustrations': entries}
     write(dist / 'data/hero-illustrations/index.json', catalog)
     write(work / 'gallery-validation.json', {'summary': summary, 'files': validation})

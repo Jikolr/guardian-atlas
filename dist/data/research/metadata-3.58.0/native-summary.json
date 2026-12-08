@@ -1,0 +1,33 @@
+{
+  "version": "3.58.0",
+  "architecture": "ARM64 / AArch64",
+  "binary": "config.arm64_v8a/lib/arm64-v8a/libil2cpp.so",
+  "binary_sha256": "b4799224edc3552f687965bddba65638be48eef4833678e321edec6167f19959",
+  "metadata_sha256": "93109bd03f08856c64232e3813b23b5a9244119886f0af343a026afd8d22dbe2",
+  "methods": 294290,
+  "codegen_modules": 143,
+  "mapped_nonzero_methods": 280859,
+  "null_method_pointers": 13431,
+  "unmapped_methods": [],
+  "distinct_nonzero_addresses": 280859,
+  "validation": {
+    "module_names_unique": true,
+    "all_module_method_counts_match_metadata": true,
+    "all_module_tokens_cover_exact_contiguous_ranges": true,
+    "all_pointer_values_match_native_arrays": true,
+    "all_nonzero_addresses_in_executable_load_segments": true,
+    "all_nonzero_addresses_aarch64_aligned": true
+  },
+  "artifacts": [
+    {
+      "file": "method-addresses.json.gz",
+      "bytes": 4325084,
+      "sha256": "624e55e876557431cbea5b8a5507b1ddf7b2f26453d7fbfe3184888f1c1e73f9"
+    },
+    {
+      "file": "codegen-modules.json.gz",
+      "bytes": 2719,
+      "sha256": "fd81aa56908d071059a62f95318d5c094019ce0ffa0a81ede3395042b7533e15"
+    }
+  ]
+}

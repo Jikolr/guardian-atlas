@@ -5,6 +5,7 @@ Example: python export_map_sprite_frames.py --snapshot SNAPSHOT --jobs jobs.json
 The companion render_map_sprite_frames.cjs renders the resulting jobs.json.
 """
 from pathlib import Path
+from export_map_entities import apk_assets
 import argparse, base64, hashlib, io, json, re, sys
 
 
@@ -255,7 +256,7 @@ def main():
     import UnityPy
     args.cache.mkdir(parents=True, exist_ok=True)
     source_roots = [args.snapshot / 'phone/decoded/files/AssetBundles/Android',
-                    args.snapshot / 'apk/decoded/com.kakaogames.gdtskr/assets/AssetBundles/Android']
+                    apk_assets(args.snapshot) / 'AssetBundles/Android']
     jobs = json.loads(args.jobs.read_text(encoding='utf8'))
     resolved, errors, bundles = [], [], {}
     for job in jobs:

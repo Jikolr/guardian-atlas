@@ -29,6 +29,7 @@ def strip_trailing_commas(text):
 
 def refresh_tilesets(data,source,comparison,version):
     from PIL import Image,ImageDraw
+    from import_snapshot import asset_key
     visual=data/'visual'
     read=lambda p:json.loads(gzip.decompress(p.read_bytes()) if p.suffix=='.gz' else p.read_bytes())
     maps=read(visual/'maps.json');catalog=read(visual/'tilesets.json')
@@ -40,34 +41,42 @@ def refresh_tilesets(data,source,comparison,version):
             for tile in layer['tiles']:
                 if tile['tileset']!='Built-in':needed[tile['tileset']].add(tile['name'])
     bundles=read(data/'research/bundles.json')
-    changed={r['path'] for r in comparison['files'] if r['change']!='unchanged'}
+    records={r['path']:r for r in comparison['files']}
     refreshed=[]
     for name,names in sorted(needed.items()):
-        candidates=[b['path'] for b in bundles if (':' in name and b['path']=='files/AssetBundles/Android/'+name.split(':')[0]) or b['path'].endswith('/tilesets/'+name) or b['path'].endswith('/'+name+'/tilesets')]
+        explicit=asset_key('files/AssetBundles/Android/'+name.split(':')[0]) if ':' in name else None
+        candidates=[b['path'] for b in bundles if asset_key(b['path'])==explicit or b['path'].endswith('/tilesets/'+name) or b['path'].endswith('/'+name+'/tilesets')]
         # Prefer downloaded bundles when the same tileset exists in the APK.
         phone_candidates=[p for p in candidates if not p.startswith('apk/')]
         if phone_candidates:candidates=phone_candidates
         key=hashlib.sha256(name.encode()).hexdigest()[:16];out=visual/'tilesets'/key
         existing=read(out/'scene.json.gz') if (out/'scene.json.gz').exists() else None
         if len(candidates)!=1:
-            catalog.setdefault(name,{'error':'Tileset bundle not uniquely resolved'})
+            catalog[name]={'error':'Tileset bundle not uniquely resolved'}
             continue
         path=candidates[0]
-        if existing and (path not in changed or catalog.get(name,{}).get('snapshotVersion')==version) and names<=existing['meshes'].keys():continue
+        record=records[path]
+        prior=catalog.get(name,{})
+        if existing and prior.get('path') and not prior.get('refreshError'):
+            same=(prior['sourceSha256']==record['sha256'] if prior.get('sourceSha256') else record['change']=='unchanged')
+            attempted=set(existing['meshes'])|{r['tile'] for r in existing['skipped'] if 'tile' in r}
+            if same and names<=attempted:
+                prior['sourceSha256']=record['sha256']
+                if existing.get('source')!=path:
+                    existing['source']=path
+                    write_json(out/'scene.json.gz',existing)
+                continue
         try:
             actual=source/path
             if path.startswith('apk/'):
                 actual=Path(comparison['apkRoot'])/path.removeprefix('apk/')
-            export(actual,names,out)
+            export(actual,names,out,path)
             scene=read(out/'scene.json.gz')
-            # Avoid leaking the local source folder into a hosted mesh document.
-            scene['source']=path
-            (out/'scene.json.gz').write_bytes(gzip.compress(json.dumps(scene,separators=(',',':')).encode(),mtime=0))
-            catalog[name]=dict(path='tilesets/'+key+'/scene.json.gz',matched=len(scene['meshes']),requested=len(names),skipped=len(scene['skipped']),snapshotVersion=version)
+            catalog[name]=dict(path='tilesets/'+key+'/scene.json.gz',matched=len(scene['meshes']),requested=len(names),skipped=len(scene['skipped']),snapshotVersion=version,sourceSha256=record['sha256'])
             refreshed.append(name)
         except Exception as error:
-            if existing:catalog[name]['refreshError']=str(error)
-            else:catalog[name]={'error':str(error)}
+            catalog[name]={'error':f'Could not refresh {path}: {type(error).__name__}'}
+            print('Tileset refresh failed',name,error,flush=True)
         if len(refreshed)%10==0:print('Tilesets refreshed',len(refreshed),flush=True);gc.collect()
     write_json(visual/'tilesets.json',catalog)
     meshes={name:{k for k,v in read(visual/row['path'])['meshes'].items() if v} for name,row in catalog.items() if row.get('path')}
@@ -89,7 +98,7 @@ def refresh_tilesets(data,source,comparison,version):
                     draw.rectangle((x-radius,y-radius,x+radius,y+radius),fill=color)
         row['image']='map-thumbnails/'+row['name']+'.webp';image.save(visual/row['image'],'WEBP',quality=75)
     write_json(visual/'maps.json',maps)
-    print('Tilesets',len(catalog),'refreshed',len(refreshed),'maps with artwork',sum(r.get('artworkTiles',0)>0 for r in maps),flush=True)
+    print('Tilesets',len(catalog),'refreshed',len(refreshed),'maps with artwork',sum(r['status']=='ready' and r.get('artworkTiles',0)>0 for r in maps),flush=True)
 
 def parse_map(SOURCE):
     b = SOURCE.read_bytes()
@@ -174,7 +183,7 @@ def parse_map(SOURCE):
         'limitations':'Structural top-down preview; marker symbols are schematic. Artwork, prefab dimensions and live scripted changes are not reconstructed.'})
     return result
 
-def export(src,names,OUT):
+def export(src,names,OUT,source_label):
     import numpy as np
     import UnityPy
     from UnityPy.helpers.MeshHelper import MeshHandler
@@ -227,16 +236,16 @@ def export(src,names,OUT):
     gos={}
     for pid,t in trees.items():
         if objects[pid].type.name=='GameObject':gos.setdefault(t['m_Name'],[]).append(t)
-    for name in names:
+    for name in sorted(names):
         candidates=gos.get(name,[])
         if len(candidates)>1:candidates=[g for g in gos.get(name,[]) if any(objects[c['component']['m_PathID']].type.name=='MonoBehaviour' and objects[c['component']['m_PathID']].read_typetree().get('tilesetId') for c in g['m_Component'])]
         try:
             assert len(candidates)==1,(name,len(candidates))
             meshes[name]=parts(candidates[0],np.eye(4),True)
         except Exception as ex:skipped.append(dict(tile=name,reason=str(ex)))
-    result=dict(meshes=meshes,materials=materials,skipped=skipped,source=str(src).replace(chr(92),"/").split("/com.kakaogames.gdtskr/")[-1],rotationDegreesPerCode=90,
+    result=dict(meshes=meshes,materials=materials,skipped=skipped,source=source_label,rotationDegreesPerCode=90,
         limitations='Static MeshRenderer geometry and main textures. Unlit materials; particles, animations and runtime script changes are omitted. Camera is an approximation.')
-    (OUT/'scene.json.gz').write_bytes(gzip.compress(json.dumps(result,separators=(',',':')).encode(),mtime=0))
+    write_json(OUT/'scene.json.gz',result)
 
 def link_visual_records(DATA):
     OUT=DATA/'visual'

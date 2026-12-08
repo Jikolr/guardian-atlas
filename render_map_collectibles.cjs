@@ -31,7 +31,7 @@ const cache=require('./map_build_cache.cjs')(root,options.cache);
    return {png:c.toDataURL(),width:c.width,height:c.height,worldWidth,worldHeight,anchor:[-minX/worldWidth,maxY/worldHeight]};
   },scene);
   fs.writeFileSync(path.join(root,'images/star_piece_field.png'),Buffer.from(result.png.split(',')[1],'base64'));delete result.png;
-  const manifest=JSON.parse(fs.readFileSync(cache.readPath('collectible-frames.json')));manifest.graphics.star_piece_field={image:'images/star_piece_field.png',...result,sourceBundle:'effects/stage/base',prefab:'star_piece',renderKind:'native mesh prefab',shader:'MatCap/Detail',notes:['Static native mesh pose; particle sparkle and rotation are not simulated.']};
+  const manifest=JSON.parse(fs.readFileSync(cache.readPath('collectible-frames.json')));manifest.graphics.star_piece_field={image:'images/star_piece_field.png',...result,sourceBundle:'effects/stage/base',sourceSha256:scene.sourceSha256,dependencySha256:scene.dependencySha256,prefab:'star_piece',renderKind:'native mesh prefab',shader:'MatCap/Detail',notes:['Static native mesh pose; particle sparkle and rotation are not simulated.']};
   fs.writeFileSync(cache.writePath('collectible-frames.json'),JSON.stringify(manifest));console.log(result);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -291,13 +291,6 @@
       ]
     },
     {
-      "id": "m_653925e0a566",
-      "source": "125 additional JSON tables are now available in this explorer. The research area includes 6,344 recovered Lua scripts, XP calculations, compiled-code indexes, map references, story events, and the complete file audit.",
-      "contexts": [
-        "index.html"
-      ]
-    },
-    {
       "id": "m_acbb7468b433",
       "source": "15 videos",
       "contexts": [
@@ -358,6 +351,13 @@
       "source": "3.57.0 snapshot update · Guardian Atlas",
       "contexts": [
         "update-3.57.0.html"
+      ]
+    },
+    {
+      "id": "m_696d95ed4b99",
+      "source": "3.58.0 snapshot update · Guardian Atlas",
+      "contexts": [
+        "update-3.58.0.html"
       ]
     },
     {
@@ -3293,10 +3293,10 @@
       ]
     },
     {
-      "id": "m_68449cddaf28",
-      "source": "Current website data: 3.57.0. Download archives show their own snapshot and publication status below.",
+      "id": "m_8862ef88ae0d",
+      "source": "Current website data: 3.58.0. Download archives show their own snapshot and publication status below.",
       "contexts": [
-        "site-nav.js:10"
+        "site-nav.js:11"
       ]
     },
     {
@@ -3430,8 +3430,8 @@
       ]
     },
     {
-      "id": "m_ce1d540f5ead",
-      "source": "Data snapshot: 3.57.0",
+      "id": "m_b7f51a7cf331",
+      "source": "Data snapshot: 3.58.0",
       "contexts": [
         "issue-report.js:15"
       ]
@@ -4780,6 +4780,13 @@
       ]
     },
     {
+      "id": "m_6881dfe0cb37",
+      "source": "Explore 125 additional JSON tables and 7,134 Lua scripts from Global 3.58.0. The Lua library also retains 25 scripts from earlier captures.",
+      "contexts": [
+        "index.html"
+      ]
+    },
+    {
       "id": "m_238312e74456",
       "source": "Explore attack and equipment evidence for every unique and rare hero in this snapshot.",
       "contexts": [
@@ -5306,13 +5313,6 @@
       ]
     },
     {
-      "id": "m_392ca1c4213d",
-      "source": "folder. The cache date and client version are not verified. The separately inspected APK uses a different package name and supplied code evidence for the research area. Region and version alignment remain unverified.",
-      "contexts": [
-        "index.html"
-      ]
-    },
-    {
       "id": "m_8ecaa57de61e",
       "source": "FOLLOW A CHARACTER",
       "contexts": [
@@ -5595,15 +5595,23 @@
       ]
     },
     {
-      "id": "m_071e4a0dada1",
-      "source": "Game data 3.57.0 · update notes",
+      "id": "m_983f877dce5e",
+      "source": "Game data 3.58.0",
       "contexts": [
-        "site-nav.js:9"
+        "update-3.58.0.html"
       ]
     },
     {
-      "id": "m_469cb79fcfde",
-      "source": "Game data snapshot: 3.57.0.",
+      "id": "m_60f223ac79bc",
+      "source": "Game data 3.58.0 · update notes",
+      "contexts": [
+        "home.html",
+        "site-nav.js:10"
+      ]
+    },
+    {
+      "id": "m_c58b2934617e",
+      "source": "Game data snapshot: 3.58.0.",
       "contexts": [
         "home.html"
       ]
@@ -5739,6 +5747,20 @@
       "source": "GitHub sign-in is available on the hosted website. Publish local changes first.",
       "contexts": [
         "admin/editor.js:10"
+      ]
+    },
+    {
+      "id": "m_9487f1f6310a",
+      "source": "Global 3.58.0",
+      "contexts": [
+        "files.html"
+      ]
+    },
+    {
+      "id": "m_da2e14d9c406",
+      "source": "Global · com.kakaogames.gdts · Android build 433",
+      "contexts": [
+        "update-3.58.0.html"
       ]
     },
     {
@@ -6145,13 +6167,6 @@
       "source": "Highlighted against the first entry",
       "contexts": [
         "help.html"
-      ]
-    },
-    {
-      "id": "m_23cdd6ba4c52",
-      "source": "Historical native research used a different APK distribution. The current 3.57.0 data import uses com.kakaogames.gdtskr; old native findings have not been revalidated.",
-      "contexts": [
-        "research.js:21"
       ]
     },
     {
@@ -7389,8 +7404,8 @@
       ]
     },
     {
-      "id": "m_1537344b9928",
-      "source": "Lua scripts decrypted and available to read",
+      "id": "m_3d1058e485fb",
+      "source": "Lua scripts recovered from the current capture",
       "contexts": [
         "research.js:21"
       ]
@@ -9781,6 +9796,13 @@
       ]
     },
     {
+      "id": "m_9f1ccdc6d8d7",
+      "source": "Published archives",
+      "contexts": [
+        "files.html"
+      ]
+    },
+    {
       "id": "m_78c8cc941556",
       "source": "Published changes take a few minutes to appear. Drafts in a public repository remain visible on GitHub, even when they are not shown on the website.",
       "contexts": [
@@ -11650,13 +11672,6 @@
       ]
     },
     {
-      "id": "m_0b7ce7018e08",
-      "source": "Source: decoded caches from the supplied",
-      "contexts": [
-        "index.html"
-      ]
-    },
-    {
       "id": "m_d70896130a52",
       "source": "Source: {0}, ApplyDamage node {1}. Its GetModifier expression resolves to this coefficient. This is ONE INVOCATION if this branch executes, not a full attack, rotation or guaranteed extra hit. Buff state remains your selected snapshot.",
       "contexts": [
@@ -12046,10 +12061,10 @@
       ]
     },
     {
-      "id": "m_9f0546d68af3",
-      "source": "Tables and Lua sources: 3.57.0. Native code, assembly, damage validation and historical behavior reports: 3.54.0, not revalidated for this patch.",
+      "id": "m_3e4c95bec0cc",
+      "source": "Tables and Lua sources: 3.58.0. Native code, assembly, damage validation and historical behavior reports: 3.54.0, not revalidated for this patch.",
       "contexts": [
-        "site-nav.js:10"
+        "site-nav.js:11"
       ]
     },
     {
@@ -12277,13 +12292,6 @@
       ]
     },
     {
-      "id": "m_dcd6d490d599",
-      "source": "The archive now includes XP and cumulative thresholds, evolution and limit-break costs, weapon upgrades, guardian levels, buffs, AI configurations, items, quests, projectiles, and stage definitions. The original 187,988 cache records are still available.",
-      "contexts": [
-        "research.js:21"
-      ]
-    },
-    {
       "id": "m_5eb24c8729a2",
       "source": "The Article field supports visual editing with headings, bold text, lists, links and images. Use the preview to check your content. Markdown mode is also available and can help with complex tables.",
       "contexts": [
@@ -12347,10 +12355,32 @@
       ]
     },
     {
+      "id": "m_04859c0f0e7f",
+      "source": "The five cache tables contain 189,315 records. The additional tables cover XP, evolution, equipment, buffs, quests and stages.",
+      "contexts": [
+        "research.js:22"
+      ]
+    },
+    {
+      "id": "m_8ebd7d7f570d",
+      "source": "The five cache tables contain 713 hero records, 2,685 battle actions, 10,158 monsters, 4,111 NPCs and 171,648 English text entries. Each variant counts separately.",
+      "contexts": [
+        "index.html"
+      ]
+    },
+    {
       "id": "m_38797ae37e8c",
       "source": "The general stat pipeline is reconstructed. Scripted procs, stacks, transformations, dual-wield specifics and timing may require additional models. Chain/leader aggregate coefficients are estimates; their critical behavior and skill-bonus eligibility need action-specific checks. A missing effect is not assumed to grant zero in the real game.",
       "contexts": [
         "raid.js:122"
+      ]
+    },
+    {
+      "id": "m_72f6fe8ace8e",
+      "source": "The Global 3.58.0 phone capture and APK both identify com.kakaogames.gdts. Historical native-code research uses version 3.54.0.",
+      "contexts": [
+        "index.html",
+        "research.js:24"
       ]
     },
     {
@@ -12442,13 +12472,6 @@
       "source": "The name used inside the game files. It can differ from the name you see while playing.",
       "contexts": [
         "help.html"
-      ]
-    },
-    {
-      "id": "m_622047cf89de",
-      "source": "The original collection contains five decoded cache tables: 701 hero records, 2,670 battle actions, 10,157 monsters, 4,073 NPCs, and 170,387 English text entries. Variants count as separate records.",
-      "contexts": [
-        "index.html"
       ]
     },
     {

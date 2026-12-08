@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve('dist'),locales=['es','fr','ja','ko','zh-Hans','zh-Hant','id'];
 const packs=Object.fromEntries(locales.map(locale=>[locale,JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'data/i18n',locale+'.json.gz'))))]));
+const dataVersion=JSON.parse(fs.readFileSync(path.join(root,'data/manifest.json'))).heroes.version;
 const posts=JSON.parse(fs.readFileSync(path.join(root,'data/newsletter.json'))),articleSlugs=posts.map(post=>post.slug);
 const output=fs.mkdtempSync(path.join(os.tmpdir(),'guardian-i18n-'));
 const server=http.createServer((req,res)=>{
@@ -26,9 +27,18 @@ const language=async(page,locale)=>{await page.locator('#site-language-select').
       await language(page,locale);
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
       assert.equal(await page.locator('#site-sidebar a[href="hero-illustrations.html"]').innerText(),packs[locale].messages['Hero illustrations']);
+      assert.equal(await page.locator('.site-version').getAttribute('href'),'update-'+dataVersion+'.html');
+      assert.equal(await page.locator('.site-version').innerText(),packs[locale].messages['Game data '+dataVersion+' · update notes']);
       assert.equal(await page.locator('#site-language-select').getAttribute('aria-label'),packs[locale].messages['Website language']);
     }
     await language(page,'en');assert.equal(await page.locator('#site-sidebar').innerText(),englishNav,'English restores original text');
+    await page.goto(base+'/files.html');
+    await language(page,'fr');
+    assert.equal(await page.locator('a[href="files.html?snapshot=published"]').innerText(),packs.fr.messages['Published archives']);
+    await page.locator('.site-version').click();
+    await language(page,'fr');
+    assert.equal(await page.locator('h1').innerText(),packs.fr.messages['Game data '+dataVersion]);
+    await language(page,'en');
     for(const slug of articleSlugs){
       await page.goto(base+'/newsletter-'+slug+'.html');await page.locator('#site-language-select').waitFor();
       const original=await page.locator('.article-body').innerHTML(),refs=await page.locator('.article-body a,.article-body img').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')||node.getAttribute('src'))),ids=await page.locator('.article-body h2').evaluateAll(nodes=>nodes.map(node=>node.id));

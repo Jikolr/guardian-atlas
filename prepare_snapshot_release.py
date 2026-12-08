@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import argparse
 import collections
 import hashlib
+import gzip
 import json
 import struct
 import zipfile
@@ -221,10 +222,23 @@ def main():
     parser.add_argument('--limit-mib', type=int, default=250)
     parser.add_argument('--skip-apk', action='store_true')
     parser.add_argument('--verify-only', action='store_true')
+    parser.add_argument('--stage-browser-index', action='store_true',
+                        help='Expose the prepared archive inventory for browsing and locally opened ZIPs')
     parser.add_argument('--refresh-exports', action='store_true')
     parser.add_argument('--refresh-live-exports', action='store_true',
                         help='Refresh direct website exports in the live catalog, preserving its release and archive entries')
     args = parser.parse_args()
+    if args.stage_browser_index:
+        catalog = read(args.output / 'file-catalog.pending.json')
+        if catalog['currentVersion'] != args.version or catalog['releasePublished']:
+            raise ValueError('Expected the verified, unpublished catalog for the selected version')
+        catalog['files'] = [row for row in catalog['files'] if row.get('archive')]
+        catalog.pop('releaseBase', None)
+        catalog.pop('releaseURL', None)
+        target = args.repo / 'dist/data' / ('archives-' + args.version + '.json.gz')
+        raw = json.dumps(catalog, separators=(',', ':'), ensure_ascii=False).encode()
+        target.write_bytes(gzip.compress(raw, mtime=0))
+        return
     if args.output.resolve().is_relative_to(args.repo.resolve()):
         raise ValueError('Release archives must remain outside the website repository')
     if args.limit_mib <= 0:

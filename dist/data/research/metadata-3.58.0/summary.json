@@ -1,0 +1,779 @@
+{
+  "metadata_size": 39269208,
+  "metadata_sha256": "93109bd03f08856c64232e3813b23b5a9244119886f0af343a026afd8d22dbe2",
+  "types": 36838,
+  "methods": 294290,
+  "fields": 254461,
+  "literals": 50793,
+  "assemblies": [
+    {
+      "name": "Scripts.dll",
+      "type_start": 0,
+      "type_count": 22153
+    },
+    {
+      "name": "mscorlib.dll",
+      "type_start": 22153,
+      "type_count": 1764
+    },
+    {
+      "name": "UnityEngine.UIElementsModule.dll",
+      "type_start": 23917,
+      "type_count": 1092
+    },
+    {
+      "name": "Unity.InputSystem.dll",
+      "type_start": 25009,
+      "type_count": 653
+    },
+    {
+      "name": "System.Xml.dll",
+      "type_start": 25662,
+      "type_count": 669
+    },
+    {
+      "name": "System.dll",
+      "type_start": 26331,
+      "type_count": 1012
+    },
+    {
+      "name": "System.Data.dll",
+      "type_start": 27343,
+      "type_count": 241
+    },
+    {
+      "name": "Unity.VisualScripting.Core.dll",
+      "type_start": 27584,
+      "type_count": 558
+    },
+    {
+      "name": "UnityEngine.CoreModule.dll",
+      "type_start": 28142,
+      "type_count": 762
+    },
+    {
+      "name": "CharacterTool.Runtime.dll",
+      "type_start": 28904,
+      "type_count": 368
+    },
+    {
+      "name": "System.Core.dll",
+      "type_start": 29272,
+      "type_count": 665
+    },
+    {
+      "name": "NGUI.dll",
+      "type_start": 29937,
+      "type_count": 269
+    },
+    {
+      "name": "Unity.VisualScripting.Flow.dll",
+      "type_start": 30206,
+      "type_count": 517
+    },
+    {
+      "name": "Newtonsoft.Json.dll",
+      "type_start": 30723,
+      "type_count": 311
+    },
+    {
+      "name": "ScreenPlay.dll",
+      "type_start": 31034,
+      "type_count": 610
+    },
+    {
+      "name": "Unity.TextMeshPro.dll",
+      "type_start": 31644,
+      "type_count": 164
+    },
+    {
+      "name": "spine-unity.dll",
+      "type_start": 31808,
+      "type_count": 222
+    },
+    {
+      "name": "UnityEngine.UI.dll",
+      "type_start": 32030,
+      "type_count": 205
+    },
+    {
+      "name": "Unity.Purchasing.Stores.dll",
+      "type_start": 32235,
+      "type_count": 282
+    },
+    {
+      "name": "UnityEngine.TextCoreTextEngineModule.dll",
+      "type_start": 32517,
+      "type_count": 68
+    },
+    {
+      "name": "Unity.Purchasing.dll",
+      "type_start": 32585,
+      "type_count": 399
+    },
+    {
+      "name": "NarrativeUI.dll",
+      "type_start": 32984,
+      "type_count": 231
+    },
+    {
+      "name": "Backtrace.Unity.dll",
+      "type_start": 33215,
+      "type_count": 138
+    },
+    {
+      "name": "AVProVideo.Runtime.dll",
+      "type_start": 33353,
+      "type_count": 138
+    },
+    {
+      "name": "Foundations.dll",
+      "type_start": 33491,
+      "type_count": 114
+    },
+    {
+      "name": "Facebook.Unity.dll",
+      "type_start": 33605,
+      "type_count": 193
+    },
+    {
+      "name": "ACTk.Runtime.dll",
+      "type_start": 33798,
+      "type_count": 88
+    },
+    {
+      "name": "UnityEngine.IMGUIModule.dll",
+      "type_start": 33886,
+      "type_count": 50
+    },
+    {
+      "name": "Mono.Security.dll",
+      "type_start": 33936,
+      "type_count": 85
+    },
+    {
+      "name": "QRCoder.dll",
+      "type_start": 34021,
+      "type_count": 109
+    },
+    {
+      "name": "UniWebView-CSharp.dll",
+      "type_start": 34130,
+      "type_count": 107
+    },
+    {
+      "name": "GoogleMobileAds.Android.dll",
+      "type_start": 34237,
+      "type_count": 42
+    },
+    {
+      "name": "KongPub.dll",
+      "type_start": 34279,
+      "type_count": 109
+    },
+    {
+      "name": "Unity.Purchasing.PaymentProviderService.dll",
+      "type_start": 34388,
+      "type_count": 122
+    },
+    {
+      "name": "BitBenderGames.dll",
+      "type_start": 34510,
+      "type_count": 49
+    },
+    {
+      "name": "System.Net.Http.dll",
+      "type_start": 34559,
+      "type_count": 82
+    },
+    {
+      "name": "UnityEngine.AndroidJNIModule.dll",
+      "type_start": 34641,
+      "type_count": 26
+    },
+    {
+      "name": "Unity.Timeline.dll",
+      "type_start": 34667,
+      "type_count": 77
+    },
+    {
+      "name": "AdjustSdk.Scripts.dll",
+      "type_start": 34744,
+      "type_count": 58
+    },
+    {
+      "name": "ExternalServices.dll",
+      "type_start": 34802,
+      "type_count": 50
+    },
+    {
+      "name": "UnityEngine.dll",
+      "type_start": 34852,
+      "type_count": 2
+    },
+    {
+      "name": "Pixelplacement.dll",
+      "type_start": 34854,
+      "type_count": 18
+    },
+    {
+      "name": "IFix.Core.dll",
+      "type_start": 34872,
+      "type_count": 36
+    },
+    {
+      "name": "AdlPlugins.dll",
+      "type_start": 34908,
+      "type_count": 24
+    },
+    {
+      "name": "Firebase.App.dll",
+      "type_start": 34932,
+      "type_count": 49
+    },
+    {
+      "name": "UnityEngine.ParticleSystemModule.dll",
+      "type_start": 34981,
+      "type_count": 68
+    },
+    {
+      "name": "ADXLibrary.dll",
+      "type_start": 35049,
+      "type_count": 56
+    },
+    {
+      "name": "Assembly-CSharp.dll",
+      "type_start": 35105,
+      "type_count": 8
+    },
+    {
+      "name": "System.Drawing.dll",
+      "type_start": 35113,
+      "type_count": 11
+    },
+    {
+      "name": "LunarConsole.dll",
+      "type_start": 35124,
+      "type_count": 58
+    },
+    {
+      "name": "UnityEngine.PropertiesModule.dll",
+      "type_start": 35182,
+      "type_count": 105
+    },
+    {
+      "name": "Unity.Purchasing.LiveContentAdapterService.dll",
+      "type_start": 35287,
+      "type_count": 68
+    },
+    {
+      "name": "System.Numerics.dll",
+      "type_start": 35355,
+      "type_count": 17
+    },
+    {
+      "name": "UnityEngine.AnimationModule.dll",
+      "type_start": 35372,
+      "type_count": 46
+    },
+    {
+      "name": "Unity.Purchasing.WebshopService.dll",
+      "type_start": 35418,
+      "type_count": 72
+    },
+    {
+      "name": "UnityEngine.UnityWebRequestModule.dll",
+      "type_start": 35490,
+      "type_count": 19
+    },
+    {
+      "name": "System.Xml.Linq.dll",
+      "type_start": 35509,
+      "type_count": 38
+    },
+    {
+      "name": "kcp.dll",
+      "type_start": 35547,
+      "type_count": 25
+    },
+    {
+      "name": "Unity.Services.Core.Internal.dll",
+      "type_start": 35572,
+      "type_count": 71
+    },
+    {
+      "name": "Unity.Notifications.Android.dll",
+      "type_start": 35643,
+      "type_count": 20
+    },
+    {
+      "name": "Unity.VisualScripting.State.dll",
+      "type_start": 35663,
+      "type_count": 42
+    },
+    {
+      "name": "Unity.VisualScripting.Antlr3.Runtime.dll",
+      "type_start": 35705,
+      "type_count": 44
+    },
+    {
+      "name": "UnityEngine.TextCoreFontEngineModule.dll",
+      "type_start": 35749,
+      "type_count": 24
+    },
+    {
+      "name": "UnityEngine.PhysicsModule.dll",
+      "type_start": 35773,
+      "type_count": 25
+    },
+    {
+      "name": "Google.Play.InputMapping.dll",
+      "type_start": 35798,
+      "type_count": 22
+    },
+    {
+      "name": "Unity.Purchasing.Security.dll",
+      "type_start": 35820,
+      "type_count": 20
+    },
+    {
+      "name": "RTLTMPro.dll",
+      "type_start": 35840,
+      "type_count": 28
+    },
+    {
+      "name": "Firebase.Crashlytics.dll",
+      "type_start": 35868,
+      "type_count": 27
+    },
+    {
+      "name": "Firebase.Messaging.dll",
+      "type_start": 35895,
+      "type_count": 23
+    },
+    {
+      "name": "WeTestApm.dll",
+      "type_start": 35918,
+      "type_count": 17
+    },
+    {
+      "name": "Firebase.Platform.dll",
+      "type_start": 35935,
+      "type_count": 39
+    },
+    {
+      "name": "KongWebView.dll",
+      "type_start": 35974,
+      "type_count": 19
+    },
+    {
+      "name": "UnityEngine.AudioModule.dll",
+      "type_start": 35993,
+      "type_count": 21
+    },
+    {
+      "name": "UnityEngine.XRModule.dll",
+      "type_start": 36014,
+      "type_count": 31
+    },
+    {
+      "name": "UltimateCRT-Scripts.dll",
+      "type_start": 36045,
+      "type_count": 14
+    },
+    {
+      "name": "UnityEngine.Physics2DModule.dll",
+      "type_start": 36059,
+      "type_count": 16
+    },
+    {
+      "name": "UnityEngine.TextRenderingModule.dll",
+      "type_start": 36075,
+      "type_count": 15
+    },
+    {
+      "name": "NewAssembly.dll",
+      "type_start": 36090,
+      "type_count": 23
+    },
+    {
+      "name": "Lofelt.NiceVibrations.dll",
+      "type_start": 36113,
+      "type_count": 24
+    },
+    {
+      "name": "UniGif.dll",
+      "type_start": 36137,
+      "type_count": 22
+    },
+    {
+      "name": "UnityEngine.UIModule.dll",
+      "type_start": 36159,
+      "type_count": 11
+    },
+    {
+      "name": "Unity.Purchasing.Utilities.dll",
+      "type_start": 36170,
+      "type_count": 26
+    },
+    {
+      "name": "UnityEngine.InputLegacyModule.dll",
+      "type_start": 36196,
+      "type_count": 13
+    },
+    {
+      "name": "NativeGallery.Runtime.dll",
+      "type_start": 36209,
+      "type_count": 21
+    },
+    {
+      "name": "UnityEngine.TerrainModule.dll",
+      "type_start": 36230,
+      "type_count": 14
+    },
+    {
+      "name": "Firebase.Analytics.dll",
+      "type_start": 36244,
+      "type_count": 11
+    },
+    {
+      "name": "UnityEngine.SharedInternalsModule.dll",
+      "type_start": 36255,
+      "type_count": 31
+    },
+    {
+      "name": "AVProVideo.Extensions.UnityUI.dll",
+      "type_start": 36286,
+      "type_count": 9
+    },
+    {
+      "name": "AppleAuth.dll",
+      "type_start": 36295,
+      "type_count": 34
+    },
+    {
+      "name": "GoogleSignIn.dll",
+      "type_start": 36329,
+      "type_count": 21
+    },
+    {
+      "name": "UnityEngine.SubsystemsModule.dll",
+      "type_start": 36350,
+      "type_count": 17
+    },
+    {
+      "name": "GoogleMobileAds.Ump.Android.dll",
+      "type_start": 36367,
+      "type_count": 11
+    },
+    {
+      "name": "LineSDK.dll",
+      "type_start": 36378,
+      "type_count": 24
+    },
+    {
+      "name": "Unity.Services.Core.Registration.dll",
+      "type_start": 36402,
+      "type_count": 7
+    },
+    {
+      "name": "MarketingInterface.dll",
+      "type_start": 36409,
+      "type_count": 22
+    },
+    {
+      "name": "UnityEngine.AssetBundleModule.dll",
+      "type_start": 36431,
+      "type_count": 7
+    },
+    {
+      "name": "UnityEngine.DirectorModule.dll",
+      "type_start": 36438,
+      "type_count": 2
+    },
+    {
+      "name": "GDTS_CustomLib.dll",
+      "type_start": 36440,
+      "type_count": 18
+    },
+    {
+      "name": "NativeShare.Runtime.dll",
+      "type_start": 36458,
+      "type_count": 12
+    },
+    {
+      "name": "UnityEngine.InputModule.dll",
+      "type_start": 36470,
+      "type_count": 7
+    },
+    {
+      "name": "UnityEngine.UnityAnalyticsModule.dll",
+      "type_start": 36477,
+      "type_count": 11
+    },
+    {
+      "name": "UnityEngine.UnityWebRequestWWWModule.dll",
+      "type_start": 36488,
+      "type_count": 2
+    },
+    {
+      "name": "GoogleMobileAds.Common.dll",
+      "type_start": 36490,
+      "type_count": 41
+    },
+    {
+      "name": "System.IO.Hashing.dll",
+      "type_start": 36531,
+      "type_count": 11
+    },
+    {
+      "name": "Firebase.Installations.dll",
+      "type_start": 36542,
+      "type_count": 10
+    },
+    {
+      "name": "GoogleMobileAds.Core.dll",
+      "type_start": 36552,
+      "type_count": 29
+    },
+    {
+      "name": "UnityEngine.JSONSerializeModule.dll",
+      "type_start": 36581,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.AIModule.dll",
+      "type_start": 36583,
+      "type_count": 5
+    },
+    {
+      "name": "UnityEngine.VRModule.dll",
+      "type_start": 36588,
+      "type_count": 4
+    },
+    {
+      "name": "EasyEditor-Engine.dll",
+      "type_start": 36592,
+      "type_count": 27
+    },
+    {
+      "name": "UnityEngine.ImageConversionModule.dll",
+      "type_start": 36619,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.TilemapModule.dll",
+      "type_start": 36621,
+      "type_count": 3
+    },
+    {
+      "name": "AwakeningTreeScripts.dll",
+      "type_start": 36624,
+      "type_count": 19
+    },
+    {
+      "name": "Unity.Services.Core.Configuration.dll",
+      "type_start": 36643,
+      "type_count": 13
+    },
+    {
+      "name": "Unity.Services.Core.dll",
+      "type_start": 36656,
+      "type_count": 13
+    },
+    {
+      "name": "UnityEngine.CrashReportingModule.dll",
+      "type_start": 36669,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.GridModule.dll",
+      "type_start": 36671,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.ScreenCaptureModule.dll",
+      "type_start": 36673,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.SpriteMaskModule.dll",
+      "type_start": 36675,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.SpriteShapeModule.dll",
+      "type_start": 36677,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.TerrainPhysicsModule.dll",
+      "type_start": 36679,
+      "type_count": 2
+    },
+    {
+      "name": "UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "type_start": 36681,
+      "type_count": 2
+    },
+    {
+      "name": "Unity.Services.Core.Scheduler.dll",
+      "type_start": 36683,
+      "type_count": 9
+    },
+    {
+      "name": "EasyDraw.dll",
+      "type_start": 36692,
+      "type_count": 10
+    },
+    {
+      "name": "Facebook.Unity.Settings.dll",
+      "type_start": 36702,
+      "type_count": 6
+    },
+    {
+      "name": "GooglePlayGame.dll",
+      "type_start": 36708,
+      "type_count": 10
+    },
+    {
+      "name": "NativePlugin.dll",
+      "type_start": 36718,
+      "type_count": 9
+    },
+    {
+      "name": "Unity.Services.Core.Device.dll",
+      "type_start": 36727,
+      "type_count": 8
+    },
+    {
+      "name": "LunarConsoleActions.dll",
+      "type_start": 36735,
+      "type_count": 10
+    },
+    {
+      "name": "System.Configuration.dll",
+      "type_start": 36745,
+      "type_count": 15
+    },
+    {
+      "name": "System.Runtime.Serialization.dll",
+      "type_start": 36760,
+      "type_count": 5
+    },
+    {
+      "name": "Unity.MemoryProfiler.dll",
+      "type_start": 36765,
+      "type_count": 9
+    },
+    {
+      "name": "Unity.Purchasing.SecurityCore.dll",
+      "type_start": 36774,
+      "type_count": 4
+    },
+    {
+      "name": "Assembly-CSharp-firstpass.dll",
+      "type_start": 36778,
+      "type_count": 14
+    },
+    {
+      "name": "Firebase.TaskExtension.dll",
+      "type_start": 36792,
+      "type_count": 6
+    },
+    {
+      "name": "GoogleMobileAds.Ump.dll",
+      "type_start": 36798,
+      "type_count": 8
+    },
+    {
+      "name": "System.Runtime.CompilerServices.Unsafe.dll",
+      "type_start": 36806,
+      "type_count": 3
+    },
+    {
+      "name": "Unity.Services.Core.Telemetry.dll",
+      "type_start": 36809,
+      "type_count": 5
+    },
+    {
+      "name": "AVProVideo.Extensions.Timeline.dll",
+      "type_start": 36814,
+      "type_count": 3
+    },
+    {
+      "name": "AVProVideo.Extensions.VisualEffectGraph.dll",
+      "type_start": 36817,
+      "type_count": 3
+    },
+    {
+      "name": "Unity.Purchasing.AppleMacosStub.dll",
+      "type_start": 36820,
+      "type_count": 2
+    },
+    {
+      "name": "Unity.Purchasing.AppleStub.dll",
+      "type_start": 36822,
+      "type_count": 2
+    },
+    {
+      "name": "Facebook.Unity.Android.dll",
+      "type_start": 36824,
+      "type_count": 2
+    },
+    {
+      "name": "Singular.dll",
+      "type_start": 36826,
+      "type_count": 3
+    },
+    {
+      "name": "Unity.Services.Core.Environments.Internal.dll",
+      "type_start": 36829,
+      "type_count": 2
+    },
+    {
+      "name": "Unity.Services.Core.Threading.dll",
+      "type_start": 36831,
+      "type_count": 2
+    },
+    {
+      "name": "__Generated",
+      "type_start": 36833,
+      "type_count": 5
+    }
+  ],
+  "all_section_bounds_valid": true,
+  "all_sections_contiguous": true,
+  "all_method_owners_valid": true,
+  "all_records_covered_once": true,
+  "all_literal_strings_strict_utf8": true,
+  "version": "3.58.0",
+  "package": "com.kakaogames.gdts",
+  "files": [
+    {
+      "name": "managed-types.csv.gz",
+      "records": 36838,
+      "bytes": 683194,
+      "sha256": "2f28ced9ecfbe509b1c40d6681269c671a4bbecbe744523d918655b3c50a89eb",
+      "encoding": "gzip",
+      "contentType": "text/csv"
+    },
+    {
+      "name": "managed-methods.csv.gz",
+      "records": 294290,
+      "bytes": 3935576,
+      "sha256": "5d750fd13edba2aade9df96fa76d2f1080043a167d0ae6ba12af8106ccb1a409",
+      "encoding": "gzip",
+      "contentType": "text/csv"
+    },
+    {
+      "name": "managed-fields.csv.gz",
+      "records": 254461,
+      "bytes": 3349433,
+      "sha256": "8a5dc6725e1f1d62c14106df59a348c0cfcdf9098c4dcb39636e4d7dff6f5a0d",
+      "encoding": "gzip",
+      "contentType": "text/csv"
+    }
+  ],
+  "notice": "Validated metadata tables from the supplied APK. The native-code browser retains its historical 3.54.0 evidence. The method-address index has separate validation for this capture."
+}

@@ -11,13 +11,17 @@ the original canvas and shared crop are recorded in the catalogue.
 
 ## Source and coverage
 
-The 3.57.0 capture has 262 illustration bundles (259 downloaded bundles and
-three APK-only bundles). Exact `PortraitAssetName` and costume `IllustAssetName`
-references link the artwork to captured hero records. All 183 playable hero
+The Global 3.58.0 capture has 263 illustration bundles (260 downloaded bundles
+and three APK-only bundles). Exact `PortraitAssetName` and costume `IllustAssetName`
+references link the artwork to captured hero records. All 184 playable hero
 origins with portrait references are covered. Additional artwork with no exact
 table reference retains its source identifier rather than an invented name.
-These are the illustrations present in this Korean capture, not a promise to
-include artwork exclusive to another release or region.
+
+ShigotoNeko (`labor_neko`, origin 704) adds three transparent PNGs to the site.
+The effects layer contains the two motion strokes from the source atlas. The
+other 262 illustrations match the published 3.57.0 source bundles by SHA-256
+and retain their existing download URLs. The gallery labels the 3.57.0 ZIP
+packs by version. The three ShigotoNeko downloads are available individually.
 
 `export_hero_illustrations.py` resolves the prefab's original Spine skeleton,
 atlas and Texture2D pages through Unity object references. Background prefabs
@@ -51,6 +55,10 @@ Playwright plus Chrome/Edge. Supply local paths explicitly; no captured data or
 runtime path is embedded in the website.
 
 1. Run `export_hero_illustrations.py --snapshot <capture> --version <game-version> --output <work>`.
+   To update a published gallery, save a copy of the previous index and pass it
+   with `--previous-catalog <index.json>`. The exporter compares source and
+   dependency hashes, refreshes table references, and requests renders for new
+   or changed inputs. Both phone and APK illustration folders are scanned.
 2. Run `prepare_hero_spine_runtime.cjs` to prepare a local runtime copy; see its
    argument help at the top of the file.
 3. Run `render_hero_illustrations.cjs --work <work> --runtime <patched-runtime>
@@ -59,6 +67,8 @@ runtime path is embedded in the website.
    Use the planned public release URL. It validates alpha and
    SHA-256 hashes, re-encodes lossless PNGs, verifies decoded pixel equality,
    generates previews, and builds ZIP packs below the release asset size limit.
+   For a small update, `--download-base downloads/hero-illustrations-3.58.0
+   --local-downloads --skip-packs` places the new PNGs directly on the site.
 5. Run `serve_hero_gallery.py --work <work>` for local preview and downloads.
    This server maps download URLs to the prepared local assets without changing
    the saved catalogue.
@@ -68,8 +78,8 @@ runtime path is embedded in the website.
    Refresh the site's export file catalogue too. Never deploy a catalogue whose
    release assets have not been published and verified.
 
-Full PNGs and ZIPs belong on Releases, not in `dist`: GitHub Pages has a 1 GB
-published-site limit. The publisher stages a draft, verifies every asset, then
+The full collection of PNGs and ZIPs belongs on Releases because GitHub Pages
+has a 1 GB published-site limit. The publisher stages a draft, verifies every asset, then
 publishes. It refuses to overwrite an asset with different contents.
 
 Run `test-hero-illustrations.cjs` for gallery filters, pagination, deep links,

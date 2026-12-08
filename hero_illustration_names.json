@@ -1,4 +1,9 @@
 {
+  "704": {
+    "name": "ShigotoNeko",
+    "aliases": ["Labor Neko"],
+    "evidence": "Global 3.58.0 English strings 8667–8670 name ShigotoNeko. Hero origin 704 uses portrait labor_neko and evolution stone 80704, evolve_stone_labor_neko. English string 22025 names the ShigotoNeko Evolution Stone. Biographies 1713–1714 use Labor Neko."
+  },
   "707": {
     "name": "Amelia Gray",
     "source": "Official Korean Guardian Tales gallery title in the screenshot provided by the user",

@@ -76,7 +76,8 @@ const fixture={version:'test fixture',packs:[{label:'All PNGs',url:'test-illustr
       assert(localPreviews.length>=rows.length,'every illustration has a local preview');for(const value of localPreviews)assert(fs.existsSync(path.resolve(root,value)),value+' exists');
       await live.locator('.card-picture img').evaluateAll(images=>Promise.all(images.map(image=>{image.loading='eager';return image.decode();})));
       await live.screenshot({path:path.join(output,'gallery-desktop.png'),fullPage:true});
-      for(const id of [rows.find(row=>/indaver_journalist.*myth/.test(row.id))?.id,rows.find(row=>!/indaver_journalist/.test(row.id)&&row.files?.character)?.id].filter(Boolean)){
+      const localArtwork=rows.find(row=>row.files?.character?.url&&!/^https?:/.test(row.files.character.url));
+      for(const id of [rows.find(row=>/indaver_journalist.*myth/.test(row.id))?.id,localArtwork?.id||rows.find(row=>!/indaver_journalist/.test(row.id)&&row.files?.character)?.id].filter(Boolean)){
         await live.goto(liveBase+'/hero-illustrations.html?id='+encodeURIComponent(id));await live.locator('#illustration-detail[open]').waitFor();await live.locator('#detail-image').evaluate(image=>image.decode());
         for(const value of await live.locator('#detail-view option').evaluateAll(options=>options.map(option=>option.value))){
           await live.locator('#detail-view').selectOption(value);await live.locator('#detail-image').evaluate(image=>image.decode());
@@ -86,7 +87,7 @@ const fixture={version:'test fixture',packs:[{label:'All PNGs',url:'test-illustr
             for(const background of ['dark','light']){await live.locator('[name="preview-background"][value="'+background+'"]').check();await live.screenshot({path:path.join(output,'amelia-myth-'+value+'-'+background+'.png')});}
             await live.locator('[name="preview-background"][value="checker"]').check();
           }
-          if(process.env.ATLAS_ILLUSTRATIONS_LOCAL_BASE&&/indaver_journalist/.test(id)){
+          if(id===localArtwork?.id||(process.env.ATLAS_ILLUSTRATIONS_LOCAL_BASE&&/indaver_journalist/.test(id))){
             const file=rows.find(row=>row.id===id).files[value];assert.equal(new URL(file.url,liveBase).origin,new URL(liveBase).origin,'real download test stays on the local preview server');
             const event=live.waitForEvent('download');await live.locator('#detail-download').click();const download=await event,target=path.join(output,download.suggestedFilename());await download.saveAs(target);const bytes=fs.readFileSync(target);
             assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10],'real download is a PNG');assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),file.sha256,'download is exactly the verified native PNG');

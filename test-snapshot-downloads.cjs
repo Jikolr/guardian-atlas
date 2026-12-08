@@ -39,15 +39,20 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     const page = await browser.newPage({acceptDownloads: true});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    if (path.resolve(catalogPath) !== path.resolve('dist/data/file-catalog.json')) {
+    if (!args.includes('--staged') && path.resolve(catalogPath) !== path.resolve('dist/data/file-catalog.json')) {
       await page.route('**/data/file-catalog.json', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(catalog)}));
     }
     const query = new URLSearchParams({section: row.section, folder, file: row.path});
+    if (catalog.releasePublished) query.set('snapshot', 'published');
     await page.goto(option('--url', 'http://127.0.0.1:8766/') + 'files.html?' + query);
     await page.locator('#save-file').waitFor();
     if (catalog.releasePublished) assert.equal(await page.locator('#release-status a').getAttribute('href'), catalog.releaseURL);
     assert(await page.locator('#save-file').isDisabled());
-    assert((await page.locator('#detail a').first().getAttribute('href')).includes('/' + catalog.releaseTag + '/'));
+    if (catalog.releasePublished) {
+      assert((await page.locator('#detail a').first().getAttribute('href')).includes('/' + catalog.releaseTag + '/'));
+    } else {
+      assert.equal(await page.locator('#detail a').count(), 0);
+    }
     await page.locator('#archive-input').setInputFiles(requiredArchives.map(name => path.resolve(archivesDir, name)));
     await page.waitForFunction(() => !document.querySelector('#save-file').disabled);
     const savedFile = page.waitForEvent('download');

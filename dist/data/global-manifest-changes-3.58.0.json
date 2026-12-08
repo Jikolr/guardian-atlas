@@ -1,0 +1,2752 @@
+{
+  "previousVersion": "3.57.0",
+  "version": "3.58.0",
+  "package": "com.kakaogames.gdts",
+  "scope": "Global resource, media and incremental patch manifests available in both supplied versions. The list compares payload digests and sizes. Timestamp changes alone are excluded.",
+  "method": "Resource identifiers in Android.index use SHA-1. The media and patch indexes supply entity tags. For 32-character hexadecimal tags, matching bytes were verified with MD5 and the declared size. Availability covers the supplied captures and APK contents. A manifest entry can exist without its payload.",
+  "manifests": {
+    "Android.index": {
+      "digestField": "SHA-1",
+      "entriesBefore": 14041,
+      "entriesAfter": 14062,
+      "changes": {
+        "modified": 31,
+        "added": 21
+      },
+      "currentPayloads": {
+        "present at manifest path": 49,
+        "payload absent from supplied captures": 3
+      },
+      "entries": [
+        {
+          "path": "AssetBundles/Android/Android",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 179186,
+            "digest": "9aaa7fdb217d960df73731fa128de8496cda5cd9"
+          },
+          "after": {
+            "bytes": 179774,
+            "digest": "ce6ed37ca2cae55ad19829c72bd75cc85ac177e8"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/audio/sfx/sfxs3",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 2609784,
+            "digest": "0112b504587e041c88c7adc180c43a3a192788c5"
+          },
+          "after": {
+            "bytes": 3122990,
+            "digest": "f8501d746d9f8f29472b6d382659f28ae9d5ae3b"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/bakeneko_labor",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 278332,
+            "digest": "6ddd73d490603065988c5cb028bcd9d207677467"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/balloon_hh_laborneko",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 167553,
+            "digest": "cbe3d0c84b83edaf360964ec3798f313367f5f99"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/knight_laborneko",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 247610,
+            "digest": "0b4698f4cc5f75f02d7b0d170991d3c5b655da19"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/labor_neko",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 249762,
+            "digest": "08a43054bc0f3574b736b4153d5319100076af35"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/labor_neko_conductor",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 248602,
+            "digest": "8f35c80138abbf747fbf1e191bb2d6cb73b04f5b"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/labor_neko_suit",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 268784,
+            "digest": "e7fa573197d40ac3567274f257d8e8b00ab5b1f9"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/labor_neko_totem",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 39961,
+            "digest": "f7b77e3f0b1e0fe86d53e9605897f722e54da6de"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/labor_neko_worker",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 246045,
+            "digest": "d938a39f89bc57d153dd2891a773bd135b795b10"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/panda_girl_modern_waiter",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 302304,
+            "digest": "3e86c3dfb2cdb427859dcc0b03e1a0c392530451"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/characters/princess_labor",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 108539,
+            "digest": "d78332045f60187b18dd391a9263d811d22faf79"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/effects/manual/laborneko",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 872768,
+            "digest": "17d1b07c8e6a021f1b8d4eb7d8f8bcd17833b0fb"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/illusts/labor_neko",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 717452,
+            "digest": "17d3a354f1e41052e8e1a5c09c5f05f553d0a1ee"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/ancientmall/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 2095170,
+            "digest": "b177f35cf900e29c5afbc98358a2f92aa990b7e8"
+          },
+          "after": {
+            "bytes": 2095280,
+            "digest": "863a3728733b0a3065cb9314b7873afd3ab50d47"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/coop_expedition/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 3314567,
+            "digest": "488339416ba815d162113db54192ab676e5e1cd1"
+          },
+          "after": {
+            "bytes": 3314875,
+            "digest": "8c44f141eb7e43db63741c00a1786891b8866260"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/expedition/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 13477511,
+            "digest": "d063fd38468fc22a9547bd833ba6bdd56f6b8beb"
+          },
+          "after": {
+            "bytes": 13476876,
+            "digest": "5928527da167c22c1a0458bbd7c5f07960ab6950"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/guild_war/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 3033637,
+            "digest": "3142e7750e7bb53f07cea05556f1ab7f574c3496"
+          },
+          "after": {
+            "bytes": 3033792,
+            "digest": "ef085d5ed637ca791d9e58534a0bd5df8732c7fd"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/guildmeteor/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 1613108,
+            "digest": "bdf64e6ff3c0d4a65db7147ea82e6a8c7e0d2a0d"
+          },
+          "after": {
+            "bytes": 1613425,
+            "digest": "d0a4e1b7c78bfd37de2867b63cb8b6447e9a8578"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/guildpunchking/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 437444,
+            "digest": "8cc09359b29b5096327d5cb171dc6fbc5ceec277"
+          },
+          "after": {
+            "bytes": 437582,
+            "digest": "105beb776b6a447d941e2f62ae485ad10fa61f33"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/heavenhold_farm/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 730676,
+            "digest": "d844ecb895d5467e295fbfdabcc24f5f3a3dc82a"
+          },
+          "after": {
+            "bytes": 730963,
+            "digest": "2655e22c88f8f65027f28afe179f26de5075e564"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/pasture/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 817038,
+            "digest": "6609953658c1bc33ece4af2f95a94525e643939b"
+          },
+          "after": {
+            "bytes": 817219,
+            "digest": "6960b2bc466a374a13f5fc485ede6ae231df0403"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/roguechess/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 2886303,
+            "digest": "dba7678ac8b3a83dea53865bcc55fc72166f3650"
+          },
+          "after": {
+            "bytes": 2886413,
+            "digest": "76c46ffa8350b608cf0dd61dd86fbe6bbed9166e"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/unexplored_expedition/ui",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 436689,
+            "digest": "aa485d14267c42eab2c241b625420be488361ac2"
+          },
+          "after": {
+            "bytes": 436879,
+            "digest": "68c3393d6c8c7e9f79cbe84f9bcdb6ee36ac035e"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/voices_ja/692",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 1816959,
+            "digest": "3784df3a4d8f0f20433012457b7011eb5d41249e"
+          },
+          "after": {
+            "bytes": 1698825,
+            "digest": "d619ef80fa456fad3dc463c73b7cd88c747b613d"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/voices_ja/704",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 881710,
+            "digest": "99207bf9c33be72c6b40f476290fb81eb58730c0"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/voices_ja/707",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 1043138,
+            "digest": "e60a7b5cbb0e60f8a44c362170982e128760745a"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ondemand/voices_ko/704",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 892297,
+            "digest": "43c7bdeb6f2fdfd72c3ae60e45f2e6c5e4ea8cce"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/spritesheets/heroes",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 6634075,
+            "digest": "d283c6e9057db0d0f5546222c3e49615909f0959"
+          },
+          "after": {
+            "bytes": 6671900,
+            "digest": "b1f3f9156e72842061d6065f1fe6ba06a671c957"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/spritesheets/items",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 4417153,
+            "digest": "edb3b70e851c67058714ea0c22101b125cca2c66"
+          },
+          "after": {
+            "bytes": 4427110,
+            "digest": "97260ac0b2071d3787f327bba8b37ef89b9fe987"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/spritesheets/portraitframe",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 267463,
+            "digest": "e0206cf10702f5e429c72d7a4f17fa6419d46e70"
+          },
+          "after": {
+            "bytes": 281161,
+            "digest": "17dbc4035f257280cf185826780ecf6e4135737d"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/spritesheets/profilecardsticker",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 2885178,
+            "digest": "5de88d39c4d3f2f51ba4a927ee52155cc31cb233"
+          },
+          "after": {
+            "bytes": 2993505,
+            "digest": "d57dd7a312605419522680e58ad68887c659197d"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/spritesheets/stickerpack",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 622084,
+            "digest": "3209f85626e22e26b85a25ba8e2644ea0fc72a44"
+          },
+          "after": {
+            "bytes": 626853,
+            "digest": "a083b4e73881dffd610cdb7a026a26e54b741c8d"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/backgrounds/lobbyvillage",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 9778209,
+            "digest": "4faf0d91d47aa0fbfc735a5c431eefde536e766c"
+          },
+          "after": {
+            "bytes": 9846771,
+            "digest": "fc5f9db4db80cbe4b97296fe31efd25c7c747acb"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/common",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 4118281,
+            "digest": "1398ede12fb24bcedac346b6f01607d2ef0ac559"
+          },
+          "after": {
+            "bytes": 4118208,
+            "digest": "3a1e6900b3907f97110b9660955514506bc18973"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/evostone",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 102819,
+            "digest": "daec4d7261bf21fa7ed688180db6702b86fb2b5e"
+          },
+          "after": {
+            "bytes": 102961,
+            "digest": "cbca879a5ddd04031dfd133510e077cba16083ff"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/heavenhold",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 1035577,
+            "digest": "f67cb0b46379ca9ecb1899f16142a1aeaf6b1a27"
+          },
+          "after": {
+            "bytes": 1035822,
+            "digest": "b0256aa4746eb51d2418e3ab76bd108e363f8652"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/lobby",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 47646461,
+            "digest": "2f2d50b65da76a1604a5da58ca9ee79f28bc8494"
+          },
+          "after": {
+            "bytes": 47646606,
+            "digest": "6fab7d27152d771386a9444ada38e38ce85f0914"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/lobbyvillage",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 3146591,
+            "digest": "c722493e5ccf9bc5526599d4c37eb948a9446dde"
+          },
+          "after": {
+            "bytes": 3152156,
+            "digest": "3abc8b03b48c80ff9b3844fe5803b68cd5a1bcbd"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/stage/base",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 1269618,
+            "digest": "881859521b0d1f4546593e18a070cfde4f0ce8fd"
+          },
+          "after": {
+            "bytes": 1269723,
+            "digest": "a7c998dbd545c05885ccd82531fb43bdebb92446"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/stage/coop",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 1106097,
+            "digest": "b353c4e83f06f9d50a9d64f0ca43afeddad361b7"
+          },
+          "after": {
+            "bytes": 1106180,
+            "digest": "bdbb5ce0efe77ef77736302f6061bafe0efbff7a"
+          }
+        },
+        {
+          "path": "AssetBundles/Android/ui/stage/guild",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 1050801,
+            "digest": "0e64fa50fcabe11a57e12071741231cca0cd3fd1"
+          },
+          "after": {
+            "bytes": 1051080,
+            "digest": "5b3ed758ca6bd92c2fb1c3f0adbf4f34be514a76"
+          }
+        },
+        {
+          "path": "GameScript/Battle/BattleAction/CwpLaborNekoBattleAction.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 6416,
+            "digest": "ea0364ef350f01f1fd806d8dcc4c848e57f7cef4"
+          }
+        },
+        {
+          "path": "GameScript/Battle/BattleAction/ManualLaborNekoBattleAction.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 7440,
+            "digest": "c9c37dbbc0b85ad6da9c1225d0a9390ea33a9f30"
+          }
+        },
+        {
+          "path": "GameScript/Battle/BattleAction/MythLaborNekoBattleAction.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 2448,
+            "digest": "17193ee682085d803223ca9431aec2c34186290f"
+          }
+        },
+        {
+          "path": "GameScript/Battle/BattleAction/RoleLaborNekoBattleAction.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 6208,
+            "digest": "7f2a5fb210d8cc0a48fbd57f12b67ac30f56bdd7"
+          }
+        },
+        {
+          "path": "GameScript/Battle/BattleAction/Support/LaborNekoSupportBattleAction.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 3760,
+            "digest": "84361c6819a26d4cb664dbe200d03ac013420028"
+          }
+        },
+        {
+          "path": "GameScript/Battle/Option/LaborNekoSpecialOption.encrypted",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 4832,
+            "digest": "9854d269e1a313cc78c45f3623971cbdc31a1989"
+          }
+        },
+        {
+          "path": "GameScript/CostumeOverrideData.encrypted",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 20944,
+            "digest": "2bcf09c683178d0c916e85f17da62d69d27fe940"
+          },
+          "after": {
+            "bytes": 20960,
+            "digest": "4ae62c0b6cfdbcb75edd3dbc474c45c91e28e3da"
+          }
+        },
+        {
+          "path": "GameScript/Quest/ShortStory/InvaderReporter2/Main/Main3MiniEvents/MiniEvent1.encrypted",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 9040,
+            "digest": "6a27c997e87dfff12c5c59c72587a1bc2c30970c"
+          },
+          "after": {
+            "bytes": 9056,
+            "digest": "2aa84008bdbab0cfd8029e212738bc622ab76f76"
+          }
+        },
+        {
+          "path": "GameScript/base/battle_init.encrypted",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 67136,
+            "digest": "405cea563f15c56c67fdda8aa4ef148ef2941393"
+          },
+          "after": {
+            "bytes": 67168,
+            "digest": "347e98b460b45879d8510416aecb99c477ceb5f3"
+          }
+        },
+        {
+          "path": "assetbundle-version",
+          "change": "modified",
+          "availability": "present at manifest path",
+          "before": {
+            "bytes": 47,
+            "digest": "1c8720911871754a6a79dd1fd54c82ed4fd11c22"
+          },
+          "after": {
+            "bytes": 47,
+            "digest": "90b165148bb56d926e5580085b981c0ebde7626b"
+          }
+        }
+      ]
+    },
+    "media/index": {
+      "digestField": "ETag",
+      "entriesBefore": 42570,
+      "entriesAfter": 42672,
+      "changes": {
+        "added": 102,
+        "modified": 82
+      },
+      "currentPayloads": {
+        "present at manifest path": 14,
+        "payload absent from supplied captures": 169,
+        "matching payload at another path": 1
+      },
+      "entries": [
+        {
+          "path": "attendance/v3.58_labor_neko_attendance.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 172164,
+            "digest": "3ddc4e89de6e2c9adcff9cf6bc78db52"
+          }
+        },
+        {
+          "path": "attendance/v3.58_labor_neko_attendance_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 171516,
+            "digest": "785a253aada73c2a5198de7c7840b20e"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 60630,
+            "digest": "3d243ebe12e25c7042636e3c6f144632"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_deDE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 60402,
+            "digest": "b593d6b8d054ad7960458c2bbbb2efc3"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_enUS.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61836,
+            "digest": "006fc367c1cbedf59aa9b8c47b79ea0a"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 60248,
+            "digest": "3d433074ea2d2b8222873ae1a9a59f56"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_frFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61468,
+            "digest": "38f5e6ae95d291477afd584dcbacbaa6"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61169,
+            "digest": "5f0f6f2b4a1adf3048624ad8f9a667e4"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 60143,
+            "digest": "c8d705734a209b6a1b8baae60ad972f8"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 58528,
+            "digest": "b1e51dc63840a162b9bef79c4128d922"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61489,
+            "digest": "f4df79f4ae5375c06e279ff9a484a938"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61948,
+            "digest": "b2ddf827f9c037dbf9209367e059511c"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 60973,
+            "digest": "914ba9fb53c9d641b963c1808a55570b"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 61948,
+            "digest": "b2ddf827f9c037dbf9209367e059511c"
+          }
+        },
+        {
+          "path": "bingo/v3.58_bingo_19_banner_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 59536,
+            "digest": "f5e712900a6ab9c0a073f887f505915f"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 20156,
+            "digest": "22d794bed8bddf94e763704c4b365779"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_deDE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19823,
+            "digest": "84ac362314a85f68f75abe0c0d64bb58"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_drFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19553,
+            "digest": "6b8b198925c4aff5a5c48f68fd7262af"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_enUS.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 19712,
+            "digest": "2dc20e97f1d81ffb3ec398d5fc95ebb3"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19898,
+            "digest": "ff02778d91420ea32ae7e75f66dc5061"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19660,
+            "digest": "5eba5bab878c4c141d6be5748e62674a"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19405,
+            "digest": "1c8fb58f2a1f64da467ce2c894d8b054"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19437,
+            "digest": "2b8a4a88108a2364257f2748af0b09f5"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19538,
+            "digest": "4f827063bb85712c02c5fab107210948"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19687,
+            "digest": "14cd200493b6f9d38f74831c1361493f"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19249,
+            "digest": "16a04d6da5d616d7b6d43e834e204906"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19673,
+            "digest": "5c4f75a73658950699b49b56fdcef5cc"
+          }
+        },
+        {
+          "path": "gacha_machine/v3.58_giant_gacha/v3.58_giant_gacha_banner_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 19535,
+            "digest": "602e19f55ac2c6beeb3f4e753edd392d"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29782,
+            "digest": "69fecc0fd399b9c38d6bc350d641aa82"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_deDE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30617,
+            "digest": "d5768bf9886af3bfb0731413d2b54e65"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_enUS.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30490,
+            "digest": "2281ca0768ef9d0d4ff47ae9c29da566"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30709,
+            "digest": "352765726818bb3b4a7851f4f5c4a58f"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_frFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30472,
+            "digest": "4f5fe08207fca211eb9e4bbf2bb67074"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 31230,
+            "digest": "c30d6c478d9c69b5a4b1b5b8c4501b8a"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 31026,
+            "digest": "4667d92018acb5c119d28bd878defa80"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30133,
+            "digest": "f7feb8b9feecaef9f8e9ba15df414ac1"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30732,
+            "digest": "9b1b40a80ae553eab5eb38a3691d604e"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30462,
+            "digest": "40a7ad5a9af93829d1a6464742fc6cda"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29625,
+            "digest": "ea72e5852bea81917dcccec5ead57c03"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30573,
+            "digest": "64b6952c4982e01db59201332565befd"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_135_labor_neko_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30185,
+            "digest": "20318f62671a779b5764587318d2437a"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30356,
+            "digest": "20533821d1fe1d51b17b35251273f68a"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_de_DE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29925,
+            "digest": "e6f7caa03506859ed2f60f40a8512f0f"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_enUS.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29400,
+            "digest": "89dcd7a8531a298bf3335fbc780c0e78"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30645,
+            "digest": "0ddf3e754a34ac125a6f36b19e3ecc49"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_frFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29878,
+            "digest": "565fb65e491e6b43a4420e329508885b"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30596,
+            "digest": "eb67fec65c6ec241624f64416078dddb"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30166,
+            "digest": "971d8b8c56f186be23b0bc163f7db4eb"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29741,
+            "digest": "0038b42afaafc3bce391aaeb0f149666"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30267,
+            "digest": "63b4434d505e656495b4932d7c5e6748"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 29628,
+            "digest": "8e17d56f745e6ec091ab8eb748a020f0"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 32121,
+            "digest": "d663f42e60b62a295db9893d26f0694f"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30091,
+            "digest": "b7737ca1bd87d1a99a711a567f6ac11d"
+          }
+        },
+        {
+          "path": "guildraid/v3.58_raid_banner_136_labor_neko_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 30178,
+            "digest": "6089fd9d16712a66a7c859f5102cc5dc"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 51694,
+            "digest": "1d02bbab188312a2392d47ade6635e35"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_deDE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53424,
+            "digest": "0bbfaa7b29a8e9e054eb1d2c0bc5188a"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_enUS.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53372,
+            "digest": "7b8390cbbbb40d4905560839cb155654"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53611,
+            "digest": "0fe05bd74355724bad621adff3fca7ba"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_frFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53925,
+            "digest": "3a1a6505466e553615cb8f07bf429025"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53375,
+            "digest": "329a1e118bc31f662f23c65378edb7f2"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 53972,
+            "digest": "680ff55e274fb0ddea709b3d5f71f75f"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 52127,
+            "digest": "3c8a1a14288ae70d363b392a59fced0f"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 54092,
+            "digest": "913b2d38e869b155ef9f0583138d3c03"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 54629,
+            "digest": "0ea592ff140b548e8a464f0270f285dd"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 54146,
+            "digest": "87d3dfe6b594516b2f92fc520ff42c4a"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 54777,
+            "digest": "4de4677b55dbfe9ac686a8169f66e218"
+          }
+        },
+        {
+          "path": "marble/v3.58_marble_banner_worldmap_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 52047,
+            "digest": "f53ccb7e4330b0719fc0c32f28e02d25"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_labor_neko_pop_bg.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 747727,
+            "digest": "48b7936feb5c61f82da4264830fa0422"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_labor_neko_pop_bg_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 410500,
+            "digest": "9ed732482f3362465b6dfdee6011653b"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21823,
+            "digest": "f28de9b891ed7c03486ad92c91125b35"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_deDE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21001,
+            "digest": "71f5248267e7c4269087e237400076d0"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_enUS.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 20898,
+            "digest": "937d64d8e2dbdc952f8c35c6fad89cb7"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_esES.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21017,
+            "digest": "a8274c60ca12f63e4956e5a8c8d48a4e"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_frFR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 20990,
+            "digest": "29d7e1560e9a0d40ed6223d8249b51c0"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_idID.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21407,
+            "digest": "d7b5210e7df17e3a9c193994a7d421d5"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_itIT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21100,
+            "digest": "08f04b80411a65b46f8747c5c501707a"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_koKR.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 20945,
+            "digest": "9d5979a62bd7633b970c991afa76c166"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_ptPT.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 20735,
+            "digest": "c9d59b35219d576e15a2f25cca16aa9e"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_ruRU.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21379,
+            "digest": "deefa69a48997d4e6fd6d9ac6d2478f3"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_thTH.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21856,
+            "digest": "476e7b8105001f0576bd836bbe371361"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_viVN.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21765,
+            "digest": "4c5a3eeb5fe90646ad5763683709fd8d"
+          }
+        },
+        {
+          "path": "pass/v3.58_banner_laborneko_zhTW.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 21457,
+            "digest": "132d3ad7ab512c958517d70a26929fee"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_banner_jump1.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 186648,
+            "digest": "c0591ccba8d2387294fcbf523dfd3400"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_banner_jump2.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 221163,
+            "digest": "c5271183cb82b459ce19fa36d1561a75"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_banner_scp1.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 339745,
+            "digest": "a6fe42330bf26b0a1d9ca77c856076e4"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_banner_scp2.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 337630,
+            "digest": "b76f56df2baf63bf54c9fea662a03ff4"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_jump1.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 763379,
+            "digest": "14b913eb08cedd4aac1c0cd5c52a9d71"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_jump1_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 764280,
+            "digest": "68d421fbf043e777497f8bdfa713b2fc"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_jump2.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 774777,
+            "digest": "f8fa1f925e58238e77fd339f90481385"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_jump2_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 773561,
+            "digest": "b6280e00c8c72b7fdcda76f0159071ff"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_spc1.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 1053822,
+            "digest": "c99c736635be367dfe4a77a9dc2abc8d"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_spc1_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 1087892,
+            "digest": "9e46315a4d2f83fe44295ef3f0be4eb9"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_spc2.png",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 1046438,
+            "digest": "710de3242028ca46685330de04275857"
+          }
+        },
+        {
+          "path": "pkgs/v3.58_pkgs_spc2_arAE.png",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 1083528,
+            "digest": "9fb6a764360722e528960051bc58d9b8"
+          }
+        },
+        {
+          "path": "staticdata/battleactions-bin",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 569264,
+            "digest": "b309e53e9c0eac0f0193c394d64ed93d"
+          },
+          "after": {
+            "bytes": 574032,
+            "digest": "62337dd770c71d48e1396273da8c728c"
+          }
+        },
+        {
+          "path": "staticdata/battleactions-bin-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "d3cba56280a207ddd1f58c8614ac13ce"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "f4f3bdcb2c623bae9976a83f8c83dcde"
+          }
+        },
+        {
+          "path": "staticdata/heroes-bin",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 112144,
+            "digest": "2093afff46978e8a4074d29f71b98a9c"
+          },
+          "after": {
+            "bytes": 116272,
+            "digest": "b009f6a15dadcdafa83ef263ccbe4ccc"
+          }
+        },
+        {
+          "path": "staticdata/heroes-bin-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "e13748298cfb23c19fdfd134a2221e7b"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "3133f88cbe33bcd01a6ba439d75ae996"
+          }
+        },
+        {
+          "path": "staticdata/strings-arAE",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3756144,
+            "digest": "cea90dd0d76c6ad3dd4bfafa0ec6d0b9"
+          },
+          "after": {
+            "bytes": 3758176,
+            "digest": "ed5144110b4b4ed664c5c10917507c67"
+          }
+        },
+        {
+          "path": "staticdata/strings-arAE-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3756144,
+            "digest": "7024ad57ab72c7f5aac46640fd7bf454"
+          },
+          "after": {
+            "bytes": 3758176,
+            "digest": "c2a4fef6ef9dfda8a9d14b1ee6b38f01"
+          }
+        },
+        {
+          "path": "staticdata/strings-arAE-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-arAE-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-arAE",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 8882608,
+            "digest": "81d7768754cbacca43f11af678e4b2d6"
+          },
+          "after": {
+            "bytes": 8887200,
+            "digest": "b2dd29c9f44dcf5bb9e00f51cf0b22b1"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-arAE-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-deDE",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7898400,
+            "digest": "9dcac2f236f2d2f0ce270fc0be7e3773"
+          },
+          "after": {
+            "bytes": 7901856,
+            "digest": "4ad4aa73ed4e4dcd613dc30e1017f018"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-deDE-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "81b073de9370ea873f548e31b8adc081"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "4ebd440d99504722d80de606ea8507da"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-enUS",
+          "change": "modified",
+          "availability": "matching payload at another path",
+          "before": {
+            "bytes": 7253872,
+            "digest": "9d87e8027092c37654692a6686ba2fe8"
+          },
+          "after": {
+            "bytes": 7257056,
+            "digest": "a43bb8edb8314b50e903a370aff8af03"
+          },
+          "matchingGamePath": "static_data/strings-bin-enUS"
+        },
+        {
+          "path": "staticdata/strings-bin-enUS-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "d3f010d6bc392b904f63ce5792891b71"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "70fa3e3aed5e5da45f0114c00fadfb41"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-esES",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7738912,
+            "digest": "549038686637b916ad7eb4b050188a99"
+          },
+          "after": {
+            "bytes": 7742528,
+            "digest": "1b5dad93f1dd57607235cd4aed4ed5ca"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-esES-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-frFR",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 8018592,
+            "digest": "7bedc5b214b880b8eabfa02d1976c01f"
+          },
+          "after": {
+            "bytes": 8023296,
+            "digest": "fc2d6632a17f8433e57e6a6a76d2e50f"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-frFR-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "88bfcf02e7f554f9e9ea350b699bc6a7"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "619205da514e83f869515c782a328d3c"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-idID",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7273936,
+            "digest": "e76cc43f442c6dc6303c66bf832af871"
+          },
+          "after": {
+            "bytes": 7278080,
+            "digest": "8f6b733ea7da825c65cb03c6c4b4df39"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-idID-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "49c0b9d84c2a16fcaf9d25694fda75e1"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "d5e2fbef30a4eb668a203060ec8e5eef"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-itIT",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7240480,
+            "digest": "081a3a77eddae2d4f5e3df6b42b42242"
+          },
+          "after": {
+            "bytes": 7241984,
+            "digest": "bf7af20dd9fa963526c99ab48233b9e2"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-itIT-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "db9eeb7e678863649bce209842e0d164"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-koKR",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7914784,
+            "digest": "15eb83ad87d3adc221ebd59477bb5cd5"
+          },
+          "after": {
+            "bytes": 7915360,
+            "digest": "a79adb98ff884876fc975ee4980c78f4"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-koKR-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "981322808aba8a036b138c0b669d826c"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "f5c981c11d76faa6f95e9dfad16e3eb9"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-ptPT",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7482544,
+            "digest": "ba3a48d295e784035a233bd06a52e824"
+          },
+          "after": {
+            "bytes": 7485056,
+            "digest": "3ac9556c012aaaffd402c7bed40a0bd0"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-ptPT-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "2321994d85d661d792223f647000c65f"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-ruRU",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 10030656,
+            "digest": "785ffb7db32b4386cc9d404cd7cdbb2c"
+          },
+          "after": {
+            "bytes": 10033376,
+            "digest": "7a82ebd2911f4cd5906349c97d86cec9"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-ruRU-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "ea204361fe7f024b130143eb3e189a18"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "0a65e195cb51418279b6fa8d96847a60"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-thTH",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 11505312,
+            "digest": "fb5093136009e74b7a20903f82dcb7bc"
+          },
+          "after": {
+            "bytes": 11510192,
+            "digest": "c79efe0986895620f76314961f7ac992"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-thTH-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "3de568f8597b94bda53149c7d7f5958c"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-viVN",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 8399552,
+            "digest": "9b2035ea88b73e3937a03f06f15dfd4b"
+          },
+          "after": {
+            "bytes": 8402528,
+            "digest": "11b89580668bc55436cb490a0ac27e78"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-viVN-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "e6c2dc3dee4a51dcec3a876aa2339a78"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "a11f9e533f28593768ebf87075ab34f2"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-zhTW",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 7111904,
+            "digest": "7eb0a81afe1ef3d2354477252dde91d7"
+          },
+          "after": {
+            "bytes": 7116224,
+            "digest": "5962a7746fb95556d148d6be10614be5"
+          }
+        },
+        {
+          "path": "staticdata/strings-bin-zhTW-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "b090409688550f3cc93f4ed88ec6cafb"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "ddeebdeefdb7e7e7a697e1c3e3d8ef54"
+          }
+        },
+        {
+          "path": "staticdata/strings-deDE",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3767504,
+            "digest": "0cc53e6dd45189361bb9ab73c53ba74e"
+          },
+          "after": {
+            "bytes": 3768816,
+            "digest": "3a205a47e327c46749a67c9526900bca"
+          }
+        },
+        {
+          "path": "staticdata/strings-deDE-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3767504,
+            "digest": "7a5992ae8d6cdd97dbaca17d48de55cb"
+          },
+          "after": {
+            "bytes": 3768816,
+            "digest": "10298159b84deed71b4d58bad14fada0"
+          }
+        },
+        {
+          "path": "staticdata/strings-deDE-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "81b073de9370ea873f548e31b8adc081"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "4ebd440d99504722d80de606ea8507da"
+          }
+        },
+        {
+          "path": "staticdata/strings-deDE-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "81b073de9370ea873f548e31b8adc081"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "4ebd440d99504722d80de606ea8507da"
+          }
+        },
+        {
+          "path": "staticdata/strings-enUS",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3395936,
+            "digest": "2e938f1517b2333399735192f982b6dc"
+          },
+          "after": {
+            "bytes": 3397168,
+            "digest": "544b0cb354915bb284b450a53a742782"
+          }
+        },
+        {
+          "path": "staticdata/strings-enUS-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3395936,
+            "digest": "3bf230febf9f4caa81ba08a56a2049ba"
+          },
+          "after": {
+            "bytes": 3397168,
+            "digest": "791316607c3bce81abde8b998379e8d1"
+          }
+        },
+        {
+          "path": "staticdata/strings-enUS-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "d3f010d6bc392b904f63ce5792891b71"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "70fa3e3aed5e5da45f0114c00fadfb41"
+          }
+        },
+        {
+          "path": "staticdata/strings-enUS-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "d3f010d6bc392b904f63ce5792891b71"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "70fa3e3aed5e5da45f0114c00fadfb41"
+          }
+        },
+        {
+          "path": "staticdata/strings-esES",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3676640,
+            "digest": "5d6bde6d3ec1872898801d0347533b55"
+          },
+          "after": {
+            "bytes": 3678048,
+            "digest": "d8e3185e357d6a160347541abb6e0336"
+          }
+        },
+        {
+          "path": "staticdata/strings-esES-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3676640,
+            "digest": "3367f077c17566e7964f2b413cd89581"
+          },
+          "after": {
+            "bytes": 3678048,
+            "digest": "a560d035e06c689c469075126e198dfe"
+          }
+        },
+        {
+          "path": "staticdata/strings-esES-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          }
+        },
+        {
+          "path": "staticdata/strings-esES-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          }
+        },
+        {
+          "path": "staticdata/strings-frFR",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3758416,
+            "digest": "4a0055187c29d0b39e56f3cb92727128"
+          },
+          "after": {
+            "bytes": 3759776,
+            "digest": "f85e216300c068584963c956e8c370c8"
+          }
+        },
+        {
+          "path": "staticdata/strings-frFR-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3758416,
+            "digest": "2078edc1590e8baf91f0576fc12c97c8"
+          },
+          "after": {
+            "bytes": 3759776,
+            "digest": "e76dd6b38afa049610eef0936f11f5fe"
+          }
+        },
+        {
+          "path": "staticdata/strings-frFR-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "88bfcf02e7f554f9e9ea350b699bc6a7"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "619205da514e83f869515c782a328d3c"
+          }
+        },
+        {
+          "path": "staticdata/strings-frFR-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "88bfcf02e7f554f9e9ea350b699bc6a7"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "619205da514e83f869515c782a328d3c"
+          }
+        },
+        {
+          "path": "staticdata/strings-idID",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3295968,
+            "digest": "b9afe30de8db5c3cbfae353be765ecd8"
+          },
+          "after": {
+            "bytes": 3297184,
+            "digest": "0dd00ff2105b6b13465b5447430f5558"
+          }
+        },
+        {
+          "path": "staticdata/strings-idID-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3295968,
+            "digest": "d1682ea41acc34c071b6ce611103189e"
+          },
+          "after": {
+            "bytes": 3297184,
+            "digest": "40c77fc525d1bb67d48aceed2a611f35"
+          }
+        },
+        {
+          "path": "staticdata/strings-idID-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "49c0b9d84c2a16fcaf9d25694fda75e1"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "d5e2fbef30a4eb668a203060ec8e5eef"
+          }
+        },
+        {
+          "path": "staticdata/strings-idID-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "49c0b9d84c2a16fcaf9d25694fda75e1"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "d5e2fbef30a4eb668a203060ec8e5eef"
+          }
+        },
+        {
+          "path": "staticdata/strings-itIT",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3371728,
+            "digest": "e3361aee59c5168eb83e87ef6f38b27a"
+          },
+          "after": {
+            "bytes": 3373184,
+            "digest": "c28cda2c74151a5b53507f8a81397229"
+          }
+        },
+        {
+          "path": "staticdata/strings-itIT-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3371728,
+            "digest": "ec4e3cd66d0ca4a49ea4d8bc99959cfb"
+          },
+          "after": {
+            "bytes": 3373184,
+            "digest": "d565a6ad6a61c14ec79f1c81dbd7169e"
+          }
+        },
+        {
+          "path": "staticdata/strings-itIT-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "db9eeb7e678863649bce209842e0d164"
+          }
+        },
+        {
+          "path": "staticdata/strings-itIT-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "40b5f25a228570053bc64a043c3f1833"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "db9eeb7e678863649bce209842e0d164"
+          }
+        },
+        {
+          "path": "staticdata/strings-koKR",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3798608,
+            "digest": "5abf8c09f5e5d8c021e75fb27d29bd40"
+          },
+          "after": {
+            "bytes": 3798896,
+            "digest": "e8c8a6e851a3ed0319768fb8aba2779c"
+          }
+        },
+        {
+          "path": "staticdata/strings-koKR-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3798608,
+            "digest": "6c291a9c9bb10f602fa9c9639bd330a9"
+          },
+          "after": {
+            "bytes": 3798896,
+            "digest": "350bb4b12989c565b0a328815bbb26c4"
+          }
+        },
+        {
+          "path": "staticdata/strings-koKR-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "981322808aba8a036b138c0b669d826c"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "f5c981c11d76faa6f95e9dfad16e3eb9"
+          }
+        },
+        {
+          "path": "staticdata/strings-koKR-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 5,
+            "digest": "981322808aba8a036b138c0b669d826c"
+          },
+          "after": {
+            "bytes": 5,
+            "digest": "f5c981c11d76faa6f95e9dfad16e3eb9"
+          }
+        },
+        {
+          "path": "staticdata/strings-ptPT",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3507840,
+            "digest": "ec84a89d1efc9fb93c95dd598b86f34d"
+          },
+          "after": {
+            "bytes": 3509264,
+            "digest": "8bcb1090d30af475f9bbbfe53a5b8766"
+          }
+        },
+        {
+          "path": "staticdata/strings-ptPT-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3507840,
+            "digest": "9b6306184eb5ca27ef861f51d9269800"
+          },
+          "after": {
+            "bytes": 3509264,
+            "digest": "a27d42ed37472f7e4e993440b6e81897"
+          }
+        },
+        {
+          "path": "staticdata/strings-ptPT-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "2321994d85d661d792223f647000c65f"
+          }
+        },
+        {
+          "path": "staticdata/strings-ptPT-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "03255088ed63354a54e0e5ed957e9008"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "2321994d85d661d792223f647000c65f"
+          }
+        },
+        {
+          "path": "staticdata/strings-ruRU",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4164032,
+            "digest": "5810b6d2cff3a3584b5295041b64c89f"
+          },
+          "after": {
+            "bytes": 4165808,
+            "digest": "653eb6dddb0ef6e85c55ca0f084fec11"
+          }
+        },
+        {
+          "path": "staticdata/strings-ruRU-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4164032,
+            "digest": "f266870d10f22578342ed96bca1fc63e"
+          },
+          "after": {
+            "bytes": 4165808,
+            "digest": "5fd007778e864a69c0292216d6f55cd5"
+          }
+        },
+        {
+          "path": "staticdata/strings-ruRU-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "ea204361fe7f024b130143eb3e189a18"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "0a65e195cb51418279b6fa8d96847a60"
+          }
+        },
+        {
+          "path": "staticdata/strings-ruRU-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "ea204361fe7f024b130143eb3e189a18"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "0a65e195cb51418279b6fa8d96847a60"
+          }
+        },
+        {
+          "path": "staticdata/strings-thTH",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4338672,
+            "digest": "aca6d8f00ef01228deefaa987acbcdb8"
+          },
+          "after": {
+            "bytes": 4340272,
+            "digest": "5f37b2a25dd8b1a594e03837ce185b61"
+          }
+        },
+        {
+          "path": "staticdata/strings-thTH-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4338672,
+            "digest": "2cbb5a75c39dd42dfa90610ef0d5a6cd"
+          },
+          "after": {
+            "bytes": 4340272,
+            "digest": "63dbed1e09832617c0483c46c07b64df"
+          }
+        },
+        {
+          "path": "staticdata/strings-thTH-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "3de568f8597b94bda53149c7d7f5958c"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-thTH-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "3de568f8597b94bda53149c7d7f5958c"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "f3ac63c91272f19ce97c7397825cc15f"
+          }
+        },
+        {
+          "path": "staticdata/strings-viVN",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3813136,
+            "digest": "0be4fcf558901c580e8555c04fc1db3f"
+          },
+          "after": {
+            "bytes": 3814592,
+            "digest": "f3055c608129adb2e96b5076346697c8"
+          }
+        },
+        {
+          "path": "staticdata/strings-viVN-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3813136,
+            "digest": "e20a0149d4ce01849ad884087edf5030"
+          },
+          "after": {
+            "bytes": 3814592,
+            "digest": "3bffcf6228fcd24505f7dca464571462"
+          }
+        },
+        {
+          "path": "staticdata/strings-viVN-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "e6c2dc3dee4a51dcec3a876aa2339a78"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "a11f9e533f28593768ebf87075ab34f2"
+          }
+        },
+        {
+          "path": "staticdata/strings-viVN-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "e6c2dc3dee4a51dcec3a876aa2339a78"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "a11f9e533f28593768ebf87075ab34f2"
+          }
+        },
+        {
+          "path": "staticdata/strings-zhTW",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3559344,
+            "digest": "439b4e96c7bbc4887ab302c96b69980e"
+          },
+          "after": {
+            "bytes": 3560592,
+            "digest": "e0a65d1f9e44d43d876e3ab67ca1854a"
+          }
+        },
+        {
+          "path": "staticdata/strings-zhTW-master",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 3559344,
+            "digest": "587dc96d2b758ec2ad2ceb671a1498b7"
+          },
+          "after": {
+            "bytes": 3560592,
+            "digest": "df65e93fe58ba61efe3d9bd42fa04f28"
+          }
+        },
+        {
+          "path": "staticdata/strings-zhTW-master-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "b090409688550f3cc93f4ed88ec6cafb"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "ddeebdeefdb7e7e7a697e1c3e3d8ef54"
+          }
+        },
+        {
+          "path": "staticdata/strings-zhTW-version",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 4,
+            "digest": "b090409688550f3cc93f4ed88ec6cafb"
+          },
+          "after": {
+            "bytes": 4,
+            "digest": "ddeebdeefdb7e7e7a697e1c3e3d8ef54"
+          }
+        },
+        {
+          "path": "summon-switch/v2.95_20261112_hero_l2n2_switch.h264.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 2887662,
+            "digest": "455729707cc2b5f21c86ff998608dadc"
+          }
+        },
+        {
+          "path": "summon-switch/v2.95_20261112_hero_l2n2_switch.h265.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 2807492,
+            "digest": "8f5834029d0b8da00e7c01dffc36ddbd"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_hero_l2n2.h264.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 6953989,
+            "digest": "fc09c500cf592abbfa14b2ce9b189cde"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_hero_l2n2.h265.mp4",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 6218731,
+            "digest": "0cf57005a720d08f3b48da6f0b1c3a40"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_hero_l2n2_switch.h264.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 2936354,
+            "digest": "bb81977cbaaf099c2162afb18447a198"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_hero_l2n2_switch.h265.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 2802627,
+            "digest": "bc053689d9ba126127ddd96cba57b980"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_item_l2n2.h264.mp4",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 2793776,
+            "digest": "3681efa2a05c49578db700a3a9365f00"
+          }
+        },
+        {
+          "path": "summon/v3.58_20261112_item_l2n2.h265.mp4",
+          "change": "added",
+          "availability": "present at manifest path",
+          "after": {
+            "bytes": 2556257,
+            "digest": "c6e85b54a66be565b285777af5912fff"
+          }
+        }
+      ]
+    },
+    "patch-index": {
+      "digestField": "ETag",
+      "entriesBefore": 8,
+      "entriesAfter": 8,
+      "changes": {
+        "modified": 4,
+        "added": 4,
+        "removed from manifest": 4
+      },
+      "currentPayloads": {
+        "payload absent from supplied captures": 8
+      },
+      "entries": [
+        {
+          "path": "Android-v3.55.0-5d569c5.patch",
+          "change": "removed from manifest",
+          "before": {
+            "bytes": 22728905,
+            "digest": "b4789bccbff23f8b6b3e9b0c61e67d1e"
+          }
+        },
+        {
+          "path": "Android-v3.55.0.patch",
+          "change": "removed from manifest",
+          "before": {
+            "bytes": 22728905,
+            "digest": "b4789bccbff23f8b6b3e9b0c61e67d1e"
+          }
+        },
+        {
+          "path": "Android-v3.56.0-ebe7765.patch",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 16185572,
+            "digest": "87b96c706cfc366dedf201e8aa9952b0"
+          },
+          "after": {
+            "bytes": 30113639,
+            "digest": "20fc34d1b0fa347fa9624116f617e2fd"
+          }
+        },
+        {
+          "path": "Android-v3.56.0.patch",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 16185572,
+            "digest": "87b96c706cfc366dedf201e8aa9952b0"
+          },
+          "after": {
+            "bytes": 30113639,
+            "digest": "20fc34d1b0fa347fa9624116f617e2fd"
+          }
+        },
+        {
+          "path": "Android-v3.57.0-265e93a.patch",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 16959612,
+            "digest": "62b9489a0292a562da6eb7be3bd0085e"
+          }
+        },
+        {
+          "path": "Android-v3.57.0.patch",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 16959612,
+            "digest": "62b9489a0292a562da6eb7be3bd0085e"
+          }
+        },
+        {
+          "path": "iOS-v3.55.0-5d569c5.patch",
+          "change": "removed from manifest",
+          "before": {
+            "bytes": 46552304,
+            "digest": "61ae8a5c3d5d27b4a1e87ad0b8214e02"
+          }
+        },
+        {
+          "path": "iOS-v3.55.0.patch",
+          "change": "removed from manifest",
+          "before": {
+            "bytes": 46552304,
+            "digest": "61ae8a5c3d5d27b4a1e87ad0b8214e02"
+          }
+        },
+        {
+          "path": "iOS-v3.56.0-ebe7765.patch",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 15495692,
+            "digest": "91657a201740e62bf89122c07302879b"
+          },
+          "after": {
+            "bytes": 28070989,
+            "digest": "1172fb8b98630bf7d1dbca0c9e3bfa76"
+          }
+        },
+        {
+          "path": "iOS-v3.56.0.patch",
+          "change": "modified",
+          "availability": "payload absent from supplied captures",
+          "before": {
+            "bytes": 15495692,
+            "digest": "91657a201740e62bf89122c07302879b"
+          },
+          "after": {
+            "bytes": 28070989,
+            "digest": "1172fb8b98630bf7d1dbca0c9e3bfa76"
+          }
+        },
+        {
+          "path": "iOS-v3.57.0-265e93a.patch",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 15579947,
+            "digest": "b1b2d72b9889da1d84b85300d91f7c65"
+          }
+        },
+        {
+          "path": "iOS-v3.57.0.patch",
+          "change": "added",
+          "availability": "payload absent from supplied captures",
+          "after": {
+            "bytes": 15579947,
+            "digest": "b1b2d72b9889da1d84b85300d91f7c65"
+          }
+        }
+      ]
+    }
+  }
+}

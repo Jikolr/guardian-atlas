@@ -1,17 +1,18 @@
 """Export native map collectible artwork and exact tile-to-sprite references."""
-import argparse, collections, json, sys
+import argparse, collections, hashlib, json, sys
 from pathlib import Path
-from export_map_entities import read, write, DATA, OUT, BUILD, cache_path
+from export_map_entities import read, write, DATA, OUT, BUILD, cache_path, apk_assets
 
 def export(snapshot, library):
     sys.path.insert(0,str(library));import UnityPy
     import numpy as np
     from UnityPy.helpers.MeshHelper import MeshHandler
     phone=snapshot/'phone/decoded/files/AssetBundles/Android'
-    apk=snapshot/'apk/decoded/com.kakaogames.gdtskr/assets/AssetBundles/Android'
+    apk=apk_assets(snapshot)/'AssetBundles/Android'
     def path(name):return phone/name if (phone/name).exists() else apk/name
     # Crop the actual runtime item atlas, not website previews or entire sheets.
     src=path('spritesheets/items');env=UnityPy.load(str(src));objs={o.path_id:o for o in env.objects};graphics={}
+    item_hash=hashlib.sha256(src.read_bytes()).hexdigest()
     for obj in env.objects:
         if obj.type.name!='MonoBehaviour':continue
         t=obj.read_typetree()
@@ -24,11 +25,11 @@ def export(snapshot, library):
             if not name.startswith('purple_coin_'):continue
             x,y,w,h=[sprite[k] for k in ['x','y','width','height']]
             f=OUT/'images'/(name+'.png');f.parent.mkdir(exist_ok=True,parents=True);texture.crop((x,y,x+w,y+h)).save(f)
-            graphics[name]={'image':'images/'+f.name,'width':w,'height':h,'worldWidth':round(w*.03,5),'worldHeight':round(h*.03,5),'anchor':[.5,.5],'sourceBundle':'spritesheets/items','sprite':name,'renderKind':'native atlas sprite','pixelToWorld':.03}
+            graphics[name]={'image':'images/'+f.name,'width':w,'height':h,'worldWidth':round(w*.03,5),'worldHeight':round(h*.03,5),'anchor':[.5,.5],'sourceBundle':'spritesheets/items','sourceSha256':item_hash,'sprite':name,'renderKind':'native atlas sprite','pixelToWorld':.03}
 
     # Star piece is a runtime mesh prefab, unlike the inventory star_piece icon.
     env=UnityPy.Environment()
-    for n in ['effects/commons','effects/stage/base']:env.load_file(str(apk/n))
+    for n in ['effects/commons','effects/stage/base']:env.load_file(str(path(n)))
     objs={(o.assets_file.name,o.path_id):o for o in env.objects}
     def objref(p,owner):
         file=owner.assets_file
@@ -65,7 +66,7 @@ def export(snapshot, library):
             ob=objref(child,tr);walk(objref(ob.read_typetree()['m_GameObject'],ob),mat)
     candidates=[o for o in env.objects if o.type.name=='GameObject' and o.read_typetree()['m_Name']=='star_piece'];assert len(candidates)==1
     walk(candidates[0],np.eye(4));assert parts
-    write(BUILD/'props/star-piece-scene.json',{'parts':parts,'materials':materials,'source':'effects/stage/base:star_piece','limitations':'Static native inner/outer mesh prefab pose; rotating animation and particle sparkle omitted.'})
+    write(BUILD/'props/star-piece-scene.json',{'parts':parts,'materials':materials,'source':'effects/stage/base:star_piece','sourceSha256':hashlib.sha256(path('effects/stage/base').read_bytes()).hexdigest(),'dependencySha256':{'effects/commons':hashlib.sha256(path('effects/commons').read_bytes()).hexdigest()},'limitations':'Static native inner/outer mesh prefab pose; rotating animation and particle sparkle omitted.'})
     write(BUILD/'collectible-frames.json',{'graphics':graphics})
     print('Exported',len(graphics),'coin sprites and',len(parts),'native star-piece mesh parts')
 

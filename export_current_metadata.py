@@ -6,6 +6,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--source',required=True,type=Path)
     ap.add_argument('--version',required=True)
+    ap.add_argument('--package', default='com.kakaogames.gdtskr', help='Package name from the captured APK manifest')
     ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parent)
     args=ap.parse_args()
     if not all(c.isdigit() or c=='.' for c in args.version):ap.error('Version must contain digits and periods')
@@ -22,7 +23,7 @@ def main():
         target=out/('managed-'+family+'.csv.gz');target.write_bytes(packed)
         files.append(dict(name=target.name,records=records,bytes=len(packed),sha256=hashlib.sha256(packed).hexdigest(),encoding='gzip',contentType='text/csv'))
     summary={k:s[k] for k in ['metadata_size','metadata_sha256','types','methods','fields','literals','assemblies','all_section_bounds_valid','all_sections_contiguous','all_method_owners_valid','all_records_covered_once','all_literal_strings_strict_utf8']}
-    summary.update(version=args.version,package='com.kakaogames.gdtskr',files=files,notice='Validated metadata tables from the supplied APK and phone capture. This is a metadata index, not original C# source. No native addresses are assigned here. The existing native-code browser remains historical 3.54.0 evidence. String literals and decryption constants are excluded from these public exports.')
+    summary.update(version=args.version,package=args.package,files=files,notice='Validated metadata tables from the supplied APK. The native-code browser retains its historical 3.54.0 evidence. The method-address index has separate validation for this capture.')
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     evidence_path=args.repo/'dist/data/research/evidence.json'
     evidence=json.loads(evidence_path.read_text(encoding='utf8'))
@@ -32,6 +33,9 @@ def main():
             'codegen-modules.json.gz':'native module index','native-summary.json':'native mapping validation'}
     prefix='metadata-'+args.version+'/'
     evidence=[r for r in evidence if not r['path'].startswith(prefix)]
+    for row in evidence:
+        if row['path'].startswith('metadata-') and row.get('version') != args.version:
+            row['note'] = 'Structural evidence from the labeled historical snapshot.'
     for filename,label in labels.items():
         p=out/filename
         if p.exists():evidence.append(dict(path=prefix+filename,name=args.version+' — '+label,

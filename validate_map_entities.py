@@ -5,7 +5,8 @@ re-reads every native character payload and compares the source bytes' hashes.
 """
 import argparse, collections, hashlib, json, math, struct
 from pathlib import Path
-from export_map_entities import DATA, OUT, BUILD, read, parse_character
+from export_map_entities import DATA, OUT, BUILD, read, parse_character, apk_assets, snapshot_identity
+from snapshot_formats import parse_map
 
 
 def validate(snapshot=None):
@@ -13,8 +14,23 @@ def validate(snapshot=None):
     plain_index=BUILD/'index.json'
     if plain_index.exists():
         assert index==read(plain_index), 'Public and build-cache manifests differ'
+    ready={r['name'] for r in read(DATA/'visual/maps.json') if r['status']=='ready'}
+    assert set(index['maps'])==ready, 'Placement map index differs from current ready maps'
+    hashes={};native=collections.Counter()
+    if snapshot:
+        identity=snapshot_identity(snapshot);apk=apk_assets(snapshot)
+        assert index['snapshotVersion']==identity['version'] and index['package']==identity['package']
+        roots=[snapshot/'phone/decoded/files/AssetBundles/Android',apk/'AssetBundles/Android']
+    def file_hash(path):
+        if path not in hashes:hashes[path]=hashlib.sha256(path.read_bytes()).hexdigest()
+        return hashes[path]
     graphics=index['graphics'];totals=collections.Counter();categories=collections.Counter();used=set();reasons=collections.Counter()
     for key,g in graphics.items():
+        if snapshot:
+            paths=[root/g['sourceBundle'] for root in roots if (root/g['sourceBundle']).is_file()]
+            assert paths and file_hash(paths[0])==g['sourceSha256'],(key,'Frame source hash mismatch')
+            for name,digest in g.get('dependencySha256',{}).items():
+                assert any((root/name).is_file() and file_hash(root/name)==digest for root in roots),(key,'Dependency mismatch',name)
         f=(OUT/g['image']).resolve()
         assert f.is_relative_to(OUT.resolve()), (key,'Image path escapes output directory')
         with f.open('rb') as stream:header=stream.read(24)
@@ -28,8 +44,12 @@ def validate(snapshot=None):
         assert data['sourceMapSha256']==m['sha256'], (name,'Source map hash mismatch')
         if snapshot:
             source=snapshot/'phone/decoded/files/Tilemaps'/(name+'.bytes')
-            if not source.exists():source=snapshot/'apk/decoded/com.kakaogames.gdtskr/assets/Tilemaps'/(name+'.bytes')
+            if not source.exists():source=apk/'Tilemaps'/(name+'.bytes')
             assert hashlib.sha256(source.read_bytes()).hexdigest()==data['sourceMapSha256'], (name,'Snapshot bytes changed')
+            for layer in parse_map(source)['layers']:
+                for prop in layer.get('properties',[]):
+                    if prop['component'].startswith('Tilemaps.CharacterPlaceholder'):
+                        decoded=parse_character(bytes.fromhex(prop['hex']));native[decoded['version']]+=1
         ids=set()
         for p in data['placements']+data['unresolved']:
             ident=p['id'];assert ident not in ids,(name,ident,'Duplicate placement');ids.add(ident)
@@ -45,14 +65,9 @@ def validate(snapshot=None):
         assert all(entry[k]==s[k] for k in s),(name,'Index counts disagree');totals.update(s)
     assert dict(totals)==index['summary'],'Global counts disagree'
     assert used==set(graphics),'Unused or missing graphic definitions'
-    native=collections.Counter()
-    if snapshot:
-        for m in read(snapshot/'map-graphics/marker-components.json.gz'):
-            for l in m['layers']:
-                for p in l['properties']:
-                    if p['component'].startswith('Tilemaps.CharacterPlaceholder'):
-                        d=parse_character(bytes.fromhex(p['hex']));native[d['version']]+=1
-    return {'maps':len(index['maps']),'graphics':len(graphics),'summary':dict(totals),'categories':dict(categories),'unresolvedReasons':dict(reasons),'nativePayloads':sum(native.values()),'nativeVersions':dict(native),'checks':['Source SHA-256 and placement index continuity','All PNG dimensions, origins and positive world bounds','No duplicate placement IDs or missing/unused artwork','All per-map and global totals','Native CharacterPlaceholder payload fully consumed']}
+    checks=['Map SHA-256 and placement index continuity','All PNG dimensions, origins and positive world bounds','No duplicate placement IDs or missing/unused artwork','All per-map and global totals']
+    if snapshot:checks.extend(['Source bundle and dependency hashes for every frame','Native CharacterPlaceholder payload fully consumed'])
+    return {'maps':len(index['maps']),'graphics':len(graphics),'summary':dict(totals),'categories':dict(categories),'unresolvedReasons':dict(reasons),'nativePayloads':sum(native.values()),'nativeVersions':dict(native),'checks':checks}
 
 
 if __name__=='__main__':

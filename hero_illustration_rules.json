@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "review": "Source: Guardian Tales 3.57.0 native Spine3.8 slot/attachment metadata. Reviewed44 normal-blend candidate rigs against atlas-region contact sheets fx-review-1..4.png in the all-heroes extraction folder. Actual additive/screen blend slots are handled by the renderer; this table only supplements explicit normal-blend overlays. No global name-based classification or background removal is performed.",
   "illustrations": {
+    "labor_neko": {
+      "effectSlots": ["FX_1", "FX_2"],
+      "notes": ["Both source atlas regions are separate black-and-white motion strokes attached to normal-blend mesh slots."]
+    },
     "bridge_driver_myth": {
       "effectSlots": [
         "fire_Fx",

@@ -2,7 +2,7 @@
 
 Explore Guardian Tales heroes, enemies, items, artwork, maps and recovered game data—without writing code or installing the game.
 
-**Current data snapshot: 3.57.0 (`com.kakaogames.gdtskr`).** Tables, English text, Lua sources, character profiles, artwork and maps have been refreshed from the supplied phone capture and APK. [Read the 3.57.0 changes](https://jikolr.github.io/guardian-atlas/update-3.57.0.html). Historical native-code research remains 3.54.0 evidence; current metadata and method-address indexes are exported separately. The file browser labels the version and publication status of its archive packs.
+**Current game data is Global 3.58.0 (`com.kakaogames.gdts`, Android build 433).** The update adds ShigotoNeko, five battle actions, collaboration equipment and artwork. The patch comparison uses both supplied Global captures. The previous Atlas site used a Korean 3.57.0 capture. [Read the Global 3.58.0 changes](dist/update-3.58.0.html).
 
 **[Open the website](https://jikolr.github.io/guardian-atlas/) · [Download archives](https://jikolr.github.io/guardian-atlas/files.html)**
 
@@ -45,7 +45,7 @@ The experimental raid simulator and hero source validation remain available by d
 
 ## Character profiles, comparisons and saved discoveries
 
-Open **Characters**, search an internal or known in-game name, and select a portrait. Profiles bring together evolution variants, linked weapons, battle actions and matched biographies. The directory has 224 character families (including non-playable/test entries); 46 names are linked, with evidence labels: 3 confirmed identities, 17 English-spelling matches and 26 biography-based inferences. The inferred matches are not independently confirmed. Biography matches are also labeled.
+Open **Characters**, search an internal or known in-game name, and select a portrait. Profiles bring together evolution variants, linked weapons, battle actions and matched biographies. The directory contains 225 character families, including test entries. It identifies 193 through reviewed names and one through an English text match. Each profile shows the evidence for its name and biography.
 
 Choose **Compare** from a variant or a hero, monster, NPC or item record. Add up to four entries, then use the bottom **Compare** button. **Only differences** hides identical fields; highlighted values and numeric changes are relative to the first entry. You can download the comparison as JSON.
 
@@ -91,7 +91,7 @@ The [file browser](https://jikolr.github.io/guardian-atlas/files.html) separates
 
 ![Download an archive, open it locally, then save an individual file](dist/help-assets/downloads.svg)
 
-1. Select a file and click **Download containing archive** to save its ZIP from GitHub Releases.
+1. For Global 3.58.0, use the ZIPs in the capture’s `packs/` folder. Choose **Published archives** to browse the earlier release and download its ZIPs from GitHub.
 2. Return to the file browser and use **Open downloaded archives** to select that ZIP. It stays on your device; nothing is uploaded.
 3. Select the file again and click **Download this file**. The website checks the file before saving it.
 
@@ -111,7 +111,7 @@ Different evolution ranks, regional variants and game modes can have separate en
 
 **Are these the final stats I will see in the game?**
 
-No. These are stored values from an offline snapshot. Equipment, buffs, runtime changes and server behavior can affect the final result. The current phone dump and APK agree on version 3.57.0; historical research keeps its own version labels.
+No. These are stored values from an offline snapshot. Equipment, buffs, runtime changes and server behavior can affect the final result. The current phone dump and APK agree on Global 3.58.0. Historical research retains its source version.
 
 **Why is “Download this file” disabled?**
 
@@ -124,10 +124,10 @@ The catalogs and maps can be large. Wait for the loading message to finish befor
 ## What is available?
 
 - 130 searchable data collections.
-- 30,684 available graphic previews, with images linked to hundreds of hero records and thousands of monster, NPC and item entries.
-- 2,031 interactive parsed maps; 23 legacy formats and one incomplete test asset are labeled.
-- 7,153 recovered Lua scripts and a research area for code indexes, events and extraction evidence.
-- 45 rebuilt 3.57.0 game-file ZIP packs prepared separately from the website repository; the file browser shows the currently published archive release.
+- 30,823 available graphic previews, with images linked to hundreds of hero records and thousands of monster, NPC and item entries.
+- 1,988 interactive maps in this capture, 23 decoded legacy maps and one incomplete test map.
+- 7,134 current Lua sources and 25 historical paths, plus game metadata, events and extraction evidence.
+- 37 verified local Global 3.58.0 archive ZIPs. The file browser also offers the published 3.57.0 archives.
 
 This is an unofficial offline archive, not a live game database. Local account settings and analytics are excluded. “Unencrypted” describes a file format; it does not mean public domain.
 
@@ -192,6 +192,5 @@ The Community menu includes Friends, with a thank-you to SoeZ, a Spanish player 
 Explore includes a searchable **Hero illustrations** gallery with normal forms,
 Myth artwork, ascensions and super costumes from the current capture. View each
 illustration on a checkerboard, light or dark background, then download the
-character, its effects, or the combined artwork as a transparent PNG. Native PNGs
-and collection packs use GitHub Releases; the website keeps compact previews.
+character, its effects, or the combined artwork as a transparent PNG. The gallery serves the new ShigotoNeko PNGs directly and links earlier artwork to its verified Release downloads.
 See [the extraction and maintenance guide](docs/HERO-ILLUSTRATIONS.md).

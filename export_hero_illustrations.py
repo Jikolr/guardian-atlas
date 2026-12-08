@@ -14,6 +14,7 @@ import re
 import sys
 
 from export_map_sprite_frames import extract, write
+from import_snapshot import capture_package
 
 
 def read_json(path):
@@ -22,8 +23,26 @@ def read_json(path):
 
 
 def source_roots(snapshot):
-    return [snapshot / 'phone/decoded/files/AssetBundles/Android',
-            snapshot / 'apk/decoded/com.kakaogames.gdtskr/assets/AssetBundles/Android']
+    roots = [snapshot / 'phone/decoded/files/AssetBundles/Android']
+    if any((snapshot / 'apk/decoded').glob('*/assets')):
+        package = capture_package(snapshot, snapshot)
+        roots.append(snapshot / 'apk/decoded' / package / 'assets/AssetBundles/Android')
+    return roots
+
+
+def matching_exports(previous, digest, roots):
+    """Only reuse renders when the current bundle and its external inputs match."""
+    for row in previous:
+        provenance = row['provenance']
+        dependencies = provenance.get('dependencySha256')
+        if row.get('status') != 'ready' or provenance['sourceSha256'] != digest or not isinstance(dependencies, dict):
+            return []
+        for name, expected in dependencies.items():
+            path = next((root / name for root in roots if (root / name).is_file()
+                         and (root / name).resolve().is_relative_to(root.resolve())), None)
+            if not path or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                return []
+    return previous
 
 
 def labels(data):
@@ -75,7 +94,9 @@ def labels(data):
         if not names:
             notes.append('No reviewed display name is available; the original asset identifier is shown.')
         hero_name = ' / '.join(names) or name
+        alternate_names = sorted({alias for row in name_evidence for alias in row.get('aliases', [])})
         return {'id': name, 'name': hero_name, 'heroName': hero_name,
+                **({'aliases': alternate_names} if alternate_names else {}),
                 'heroId': hero_ids[0] if len(hero_ids) == 1 else None,
                 'heroIds': hero_ids, 'variant': variant,
                 'sourceBundle': 'illusts/' + name, 'references': links,
@@ -127,6 +148,7 @@ def main():
     p.add_argument('--output', type=Path)
     p.add_argument('--library', type=Path)
     p.add_argument('--inventory-only', action='store_true')
+    p.add_argument('--previous-catalog', type=Path, help='Reuse published artwork for byte-identical source bundles and dependencies')
     p.add_argument('--only', nargs='*', help='Optional exact bundle names for focused regeneration')
     args = p.parse_args()
     if not re.fullmatch(r'\d+\.\d+\.\d+', args.version):
@@ -141,6 +163,10 @@ def main():
         p.error('Output must not be inside a read-only source capture')
     out.mkdir(parents=True, exist_ok=True)
     get_label = labels(args.data)
+    previous = read_json(args.previous_catalog) if args.previous_catalog else {}
+    previous_rows = collections.defaultdict(list)
+    for row in previous.get('illustrations', []):
+        previous_rows[row['sourceBundle']].append(row)
     sources = {}
     for root in roots:
         folder = root / 'illusts'
@@ -172,6 +198,12 @@ def main():
             inventory.append(inv)
             if args.inventory_only:
                 label['status'] = 'inventoried'
+                entries.append(label)
+                continue
+            reused = matching_exports(previous_rows[bundle], digest, roots)
+            if reused:
+                label['reused'] = reused
+                label['status'] = 'reused'
                 entries.append(label)
                 continue
             cache = extract(bundle, root, out / 'rigs', UnityPy, source_roots=roots)
@@ -211,7 +243,8 @@ def main():
     missing_playable = sorted({row['PortraitAssetName'] for row in playable
                                if row.get('PortraitAssetName') not in captured_names})
     summary = {'bundles': len(entries), 'sourceBytes': sum(r['bytes'] for r in inventory),
-               'rigs': len(jobs), 'linkedBundles': sum(bool(r['references']) for r in entries),
+               'rigs': len(jobs) + sum(len({v['provenance']['prefab'] for v in r.get('reused', [])}) for r in entries),
+               'linkedBundles': sum(bool(r['references']) for r in entries),
                'namedBundles': sum(r['nameVerified'] for r in entries),
                'playableHeroOrigins': len({row['OriginId'] for row in playable}),
                'missingPlayablePortraitReferences': missing_playable,
@@ -220,7 +253,11 @@ def main():
                'texturePixels': sum(t['width'] * t['height'] for r in inventory for t in r['textures'])}
     write(out / 'inventory.json', {'schemaVersion': 1, 'summary': summary, 'bundles': inventory})
     write(out / 'jobs.json', {'schemaVersion': 1, 'jobs': jobs})
-    write(out / 'catalog-base.json', {'version': args.version, 'summary': summary, 'illustrations': entries})
+    base = {'version': args.version, 'summary': summary, 'illustrations': entries}
+    if previous:
+        base['previousVersion'] = previous['version']
+        base['previousPacks'] = previous.get('packs', [])
+    write(out / 'catalog-base.json', base)
     write(out / 'extraction-report.json', {'summary': summary, 'failures': failures})
     print(json.dumps(summary), flush=True)
 

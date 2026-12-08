@@ -35,6 +35,20 @@ def read(path):
     path=Path(path); b=path.read_bytes()
     return json.loads(gzip.decompress(b) if path.suffix=='.gz' else b)
 
+def snapshot_identity(snapshot):
+    source=snapshot/'website-import/snapshot-identity.json'
+    if not source.exists():source=snapshot/'phone/reports/inventory.json'
+    identity=read(source)
+    if not identity.get('package'):
+        from import_snapshot import capture_package
+        identity['package']=capture_package(snapshot,Path(identity.get('source') or snapshot))
+    if not identity.get('version'):
+        raise ValueError('The snapshot inventory must identify the Android package and game version.')
+    return identity
+
+def apk_assets(snapshot):
+    return snapshot/'apk/decoded'/snapshot_identity(snapshot)['package']/'assets'
+
 def write(path, value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     raw=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()
@@ -107,11 +121,12 @@ def parse_character(raw):
 def map_components(snapshot, cache):
     cp=cache/'marker-components.json.gz'
     if cp.exists():return read(cp)
+    apk=apk_assets(snapshot)
     maps=[]
     for m in read(DATA/'visual/maps.json'):
         if m['status']!='ready':continue
         p=snapshot/'phone/decoded/files/Tilemaps'/(m['name']+'.bytes')
-        if not p.exists():p=snapshot/'apk/decoded/com.kakaogames.gdtskr/assets/Tilemaps'/(m['name']+'.bytes')
+        if not p.exists():p=apk/'Tilemaps'/(m['name']+'.bytes')
         if not p.exists():raise FileNotFoundError(m['name'])
         d=parse_map(p)
         maps.append({'name':d['name'],'sha256':d['sha256'],'layers':[{'index':i,'name':l['name'],'events':l['events'],'properties':l.get('properties',[])} for i,l in enumerate(d['layers']) if l['events']]})
@@ -180,7 +195,7 @@ def prepare(snapshot, cache):
     write(cache/'resolution-diagnostics.json',{'failures':dict(failures),'examples':examples,'types':dict(types),'directions':dict(dir_counts),'jobs':len(jobs)})
     print(json.dumps({'maps':len(mapped),'placements':sum(len(m['placements']) for m in mapped),'jobs':len(jobs),'failures':dict(failures),'directions':dict(dir_counts)}),flush=True)
 
-def finish(cache):
+def finish(cache, identity):
     frames=read(cache_path('sprite-frames.json'));graphics=frames.get('graphics',frames)
     errors={e['id']:(e.get('error') or 'Unknown extraction failure').splitlines()[0].removeprefix('page.evaluate: Error: ') for e in frames.get('errors',[])}
     collectible_path=cache_path('collectible-placements.json.gz')
@@ -208,10 +223,10 @@ def finish(cache):
         payload={**m,'placements':placements,'unresolved':unresolved,'summary':summary};payload.pop('nonvisual',None)
         rel='maps/'+m['name']+'.json.gz';write(OUT/rel,payload);index[m['name']]={'path':rel,**summary}
         totals.update(summary)
-    export={'version':1,'snapshotVersion':'3.57.0','graphics':{k:graphics[k] for k in sorted(used)},'maps':index,'summary':dict(totals),'limitations':['Static original-asset frames at stored placements; scripts, movement, combat and visibility conditions are not simulated.','Nonvisual camera, region and script-target markers have no character artwork.','Separately attached equipment and unresolved legacy components are reported, not guessed.']}
+    export={'version':1,'snapshotVersion':identity['version'],'package':identity['package'],'graphics':{k:graphics[k] for k in sorted(used)},'maps':index,'summary':dict(totals),'limitations':['Static original-asset frames at stored placements; scripts, movement, combat and visibility conditions are not simulated.','Nonvisual camera, region and script-target markers have no character artwork.','Separately attached equipment and unresolved legacy components are reported, not guessed.']}
     write(BUILD/'index.json',export);write(OUT/'index.json.gz',export);print(json.dumps({'graphics':len(used),'maps':len(index),**totals}),flush=True)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--snapshot',type=Path,required=True);ap.add_argument('--phase',choices=['prepare','finish'],default='prepare');args=ap.parse_args()
     cache=args.snapshot/'map-graphics';cache.mkdir(exist_ok=True)
-    prepare(args.snapshot,cache) if args.phase=='prepare' else finish(cache)
+    prepare(args.snapshot,cache) if args.phase=='prepare' else finish(cache,snapshot_identity(args.snapshot))

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore ShigotoNeko, new equipment, battle actions and the changes between the two Global Guardian Tales captures.">
+  <title>3.58.0 snapshot update · Guardian Atlas</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="newsletter.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <script src="site-nav.js?v=322b9755f324" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main id="main-content">
+  <a class="back" href="home.html">← Guardian Atlas</a>
+  <header class="article-heading">
+    <h1>Game data 3.58.0</h1>
+    <p class="post-meta">Global · com.kakaogames.gdts · Android build 433</p>
+  </header>
+  <article class="article-body">
+    <p>ShigotoNeko arrives in the Global data with three evolution records, a Myth record, two exclusive baskets and a set of collaboration items. The English biography calls the character “Labor Neko.” Both names lead back to the same hero family, origin 704. <a href="character.html?id=704">Open the character profile</a> or <a href="hero-illustrations.html?id=labor_neko">browse the artwork</a>.</p>
+    <h2>Changes from Global 3.57.0</h2>
+    <ul>
+      <li>The hero table grows from 709 to 713 records. Four existing journalist variants also change. The new worker monster is <code>worker_labor_neko</code>, ID 106072.</li>
+      <li>There are 21 added item IDs, including epic and Myth baskets 9050604 and 9050605, evolution materials, costumes, frames and a monument blueprint. The sticker table gains 20 rows.</li>
+      <li>The battle-action cache adds five named actions. The game also reassigns numeric IDs to 2,120 existing actions. Comparing by name confirms their payloads are unchanged. Six new Lua files implement the character’s actions and special option. <a href="research.html#scripts">Browse Lua source</a>.</li>
+      <li>Across 130 shared datasets, 32 have changes in record content. English text grows from 171,554 to 171,648 records. Comparing the text itself, including duplicate occurrences, finds 134 new and 40 old entries.</li>
+      <li>Both Global captures contain the same phone tilemaps, three APK tilemaps and 114 phone event definitions. The captured files for those maps and events match byte for byte.</li>
+    </ul>
+    <h2>Capture coverage</h2>
+    <p>A shared link to a numeric Battle actions cache ID from an earlier capture can open a different action in 3.58.0. Search for the action by name, or use its entry in the decoded <code>battleactions</code> table, where all 2,680 earlier names retain their Atlas record IDs.</p>
+    <p>The previous Atlas website used a Korean 3.57.0 capture. The figures above compare the supplied <em>Global</em> 3.57.0 and 3.58.0 captures. In their phone <code>files/</code> trees, 305 paths appear only in 3.58.0, 170 change in place, 334 appear only in 3.57.0, and 15,344 match. Some differences reflect installed languages, optional downloads or device state. The earlier capture includes Spanish and French text tables. The supplied 3.58.0 capture contains English.</p>
+    <p>The decoded Global snapshot includes 7,134 current Lua sources and 2,011 complete map payloads across the phone and APK. One pre-existing test map, <code>short_story_clevatess_test.bytes</code>, ends before its compressed stream is complete in both versions. Older Atlas entries retain their source version where the Global capture has no corresponding file.</p>
+    <p>The new APK metadata indexes cover 36,838 types, 294,290 methods and 254,461 fields. The disassembly and combat behavior investigations retain their original 3.54.0 evidence. Fourteen raid attack graph exports differ from that historical audit. All 29 source bundles used for the comparison are identical across the two supplied Global versions.</p>
+    <p>The game’s manifests identify changes beyond the downloaded files. The supplied capture contains 49 of 52 changed resource payloads and 15 of 184 changed media payloads, including one stored under a different name. The other three voice assets, 169 media payloads and eight changed patch archives appear in the manifest comparison with their expected names and hashes.</p>
+    <ul>
+      <li><a href="data/update-3.58.0.json">Full table, script, map and artwork comparison (JSON)</a></li>
+      <li><a href="data/global-files-3.57.0-to-3.58.0.json.gz">Global file changes and SHA-256 hashes (gzip JSON)</a></li>
+      <li><a href="data/global-manifest-changes-3.58.0.json">Manifest changes and availability of each payload (JSON)</a></li>
+      <li><a href="data/research/metadata-3.58.0/summary.json">APK metadata validation</a> and <a href="data/research/metadata-3.58.0/native-summary.json">native address coverage</a></li>
+      <li><a href="files.html">Browse the files and open the prepared Global archive ZIPs</a></li>
+      <li><a href="update-3.57.0.html">Previous Atlas snapshot</a></li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>

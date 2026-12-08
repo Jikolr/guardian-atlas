@@ -1,10 +1,11 @@
 """Build the offline raid calculator catalogue from the supplied snapshot."""
 import json
+import os
 from pathlib import Path
 from collections import Counter
 
 BASE = Path(__file__).resolve().parent
-SRC = BASE.parent / 'guardian-analysis/decoded-static'
+SRC = Path(os.environ.get('ATLAS_STATIC_SOURCE', BASE.parent / 'guardian-analysis/decoded-static'))
 OUT = BASE / 'dist/data'
 def read(name):
     return json.loads((SRC / (name + '.json')).read_text(encoding='utf-8'))
@@ -50,7 +51,8 @@ bosses = [b for b in read('monsters') if 790000 <= b['Id'] < 791000 and any(o.ge
 for b in bosses:
     b['image'] = media.get('monsters:' + str(b['Id']), {}).get('image')
 guardian = read('guardianlevel')
-data = dict(snapshot='3.54.0', heroes=heroes, items=items, bosses=bosses,
+data = dict(snapshot=os.environ.get('ATLAS_GAME_VERSION', '3.54.0'), modelEvidenceVersion='3.54.0',
+            heroes=heroes, items=items, bosses=bosses,
             options=read('options'), buffs=read('buffs'), actions=read('battleactions'),
             styles=read('battlestyles')['BattleStyles'], projectiles=read('projectiles'),
             weaponTypes=read('weapontypespecs'), elements=read('elementalmatrix')['ElementalMatrix'],

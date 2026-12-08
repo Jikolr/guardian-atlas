@@ -2,6 +2,8 @@
 
 The map viewer keeps its three terrain views and adds **Game graphics**, an optional layer of recovered character poses and collectibles. It loads the compressed artwork index, the current map's placement records and only that map's images. Category switches, source layers, inactive placements, unresolved markers, picking and shareable URLs work together. In graphics-only mode, nonvisual camera and event targets stay hidden until Markers is enabled.
 
+The Global 3.58.0 artwork index covers all 1,988 parsed maps in the capture. It links 74,103 placements to 5,831 graphics and records 6,158 unresolved placements. Every indexed map matches its decoded source SHA-256. The character frames and collectible images identify their source bundles and hashes. The 3.58.0 refresh recovered two `china_master` poses and one `boss_madmaxx_tank` pose across eight placements.
+
 ## Source mapping
 
 `export_map_entities.py` reads the original map components omitted from the compact website map files. `CharacterPlaceholder` versions 1–11 retain the configuration name, character behavior type, direction, pose and visibility fields. Every component must be consumed completely. The exact configuration name joins the shared character-name namespace across NPC, monster and hero tables; a civilian stored in the monster table does not automatically become an enemy.

@@ -26,6 +26,13 @@ for origin,variants in groups.items():
   c=curated[key];b=text_by_id[str(c['biographyId'])];body=b['fields']['Text']
   assert c['name'] in body and c['quote'].casefold() in body.casefold(),c
   display=c['name'];bio=b;status=c['status'];evidence=f"Inferred from internal name {key} and English biography #{c['biographyId']}: ‘{c['quote']}’. No decoded localization-key link; this identity is not independently confirmed."
+ if (key == 'labor_neko' and profiles.get(origin, {}).get('Story') == 'profile_labor_neko_story'
+     and 'shigotoneko' in short_text and 'shigotoneko evolution stone' in short_text):
+  display = short_text['shigotoneko']
+  status = 'English text match'
+  evidence = 'The English name and evolution stone use ShigotoNeko. The profile and English biography use Labor Neko.'
+  biographies = {r['fields']['Text']: r for r in text if r['fields']['Text'].startswith('Labor Neko is ')}
+  bio = next(iter(biographies.values())) if len(biographies) == 1 else None
 
  classes={r['fields'].get('Class') for r in variants};battle_styles=[s for s in styles if s.get('Class') in classes];names=set()
  for s in battle_styles:
