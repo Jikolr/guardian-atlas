@@ -12,7 +12,8 @@
     collapsed: {
       chain: false,
       ws: false,
-      ls: false
+      ls: false,
+      normal: false
     },
     mythToggle: {},    // heroId -> boolean (true = Myth, false = 5★)
     loadoutByHero: {}, // heroId -> loadout.id
@@ -85,6 +86,7 @@
     return (loadout.chainSkill && loadout.chainSkill.distanceModel) ||
       (loadout.weaponSkill && loadout.weaponSkill.distanceModel) ||
       (loadout.leaderSkill && loadout.leaderSkill.distanceModel) ||
+      (loadout.normalAttack && loadout.normalAttack.distanceModel) ||
       null;
   }
 
@@ -528,6 +530,8 @@
       const prev = idx > 0 ? ticks[idx - 1].resolvedTime : null;
       const delta = prev == null ? '—' : fmtDelta(t.resolvedTime - prev);
       const dpsVal = myth && t.dpsMyth != null ? t.dpsMyth : t.dpsBase;
+      const shareVal = dpsVal && totalDps ? Math.round((dpsVal / totalDps) * 1000) / 10 : (t.sharePct || 0);
+      const dmgCell = dpsVal ? `${shareVal}% (${fmtPct(dpsVal)})` : '0% (Utility)';
       const effects = [];
       if (t.buff) effects.push(`<span class="tag-pill tag-buff">${esc(t.buff)}</span>`);
       if (t.ailment && chain.connect !== 'None') effects.push(`<span class="tag-pill tag-ailment">Applies ${esc(chain.connect)}</span>`);
@@ -538,7 +542,7 @@
           ${showRaid ? `<td class="num col-raid">${fmtSec(t.resolvedTime + delayIn)}</td><td class="num col-real">${fmtSec(t.resolvedTime + delayReal)}</td>` : ''}
           ${showCode ? `<td class="num col-code">${fmtSec(t.resolvedTime)}</td>` : ''}
           <td>${delta}</td>
-          <td class="num">${fmtPct(dpsVal)}</td>
+          <td class="num">${dmgCell}</td>
           <td>${effects.length ? effects.join(' ') : '—'}</td>
         </tr>`;
     }).join('');
@@ -596,7 +600,7 @@
                   ${showRaid ? '<th>Raid (+0.35s)</th><th>Real (+0.70s)</th>' : ''}
                   ${showCode ? '<th>Code (Raw)</th>' : ''}
                   <th>Δ Prev</th>
-                  <th>DPS % (${myth && chain.dpsMyth != null ? 'Myth' : '5★'})</th>
+                  <th>Share (DPS % · ${myth && chain.dpsMyth != null ? 'Myth' : '5★'})</th>
                   <th>Effects / Notes</th>
                 </tr>
               </thead>
@@ -812,7 +816,7 @@
                   <th>Tick</th>
                   <th>Hit Time</th>
                   <th>Δ Prev</th>
-                  <th>DPS %</th>
+                  <th>Share (DPS %)</th>
                   <th>Effects / Notes</th>
                 </tr>
               </thead>
@@ -820,12 +824,13 @@
                 ${ticks.map((t, idx) => {
                   const prev = idx > 0 ? ticks[idx - 1].resolvedTime : null;
                   const delta = prev == null ? '—' : fmtDelta(t.resolvedTime - prev);
+                  const sh = t.sharePct != null ? t.sharePct : Math.round((1000 / ticks.length)) / 10;
                   return `
                     <tr class="${t.ailment ? 'ailment-row' : ''}">
                       <td class="num">#${t.hit}</td>
                       <td class="num col-raid">${fmtSec(t.resolvedTime)}</td>
                       <td>${delta}</td>
-                      <td class="num">${fmtPct(t.dpsMyth)}</td>
+                      <td class="num">${sh}% (${fmtPct(t.dpsMyth)})</td>
                       <td>${esc(t.effect)}</td>
                     </tr>`;
                 }).join('')}
@@ -835,6 +840,143 @@
 
           ${ls.notes && ls.notes.length ? `<ul class="notes-list">${ls.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
           <div class="source-foot">Action: <code>${esc(ls.actionName)}</code> · Source: <code>${esc(ls.sourceFile)}</code></div>
+        </div>
+      </article>`;
+  }
+
+  function renderNormalAttackCard(hero, loadout, dist) {
+    const na = loadout.normalAttack;
+    const collapsed = state.collapsed.normal;
+    if (!na || !na.ticks || !na.ticks.length) {
+      return '';
+    }
+
+    const ticks = resolveTicks(na, dist);
+    const first = ticks[0];
+    const last = ticks[ticks.length - 1];
+    const totalPct = na.totalComboDpsPct || ticks.reduce((s, t) => s + (t.dpsPct || 0), 0);
+    const maxScale = Math.max(na.cycleDuration || 0.5, last.resolvedTime, 0.5) * 1.1;
+
+    const summaryText = na.mode === 'Continuous'
+      ? `Continuous · <strong>${na.cycleDuration.toFixed(3)}s</strong>/hit${na.fireRate ? ` (~${na.fireRate}/s)` : ''}`
+      : `${ticks.length} hit${ticks.length > 1 ? 's' : ''} · <strong>${fmtSec(na.cycleDuration)}</strong> cycle`;
+
+    const tableRows = ticks.map((t, idx) => {
+      const prev = idx > 0 ? ticks[idx - 1].resolvedTime : null;
+      const delta = prev == null ? '—' : fmtDelta(t.resolvedTime - prev);
+      const share = totalPct > 0 && t.dpsPct ? Math.round((t.dpsPct / totalPct) * 1000) / 10 : null;
+      const dmgLabel = t.dpsPct != null
+        ? (share != null && ticks.length > 1 ? `${share}% (${fmtPct(t.dpsPct)})` : fmtPct(t.dpsPct))
+        : '—';
+      return `
+        <tr>
+          <td class="num">#${t.hit}</td>
+          <td>${esc(t.stage)}</td>
+          <td class="num col-code">${fmtSec(t.resolvedTime)}</td>
+          <td>${delta}</td>
+          <td class="num">${dmgLabel}</td>
+          <td>${esc(t.effect || '—')}</td>
+        </tr>`;
+    }).join('');
+
+    const secHtml = na.secondary && na.secondary.length ? `
+      <div class="secondary-block">
+        <div class="secondary-title">Secondary / Role &amp; Myth Normal Abilities</div>
+        <div class="table-wrap">
+          <table class="timing-table">
+            <thead>
+              <tr>
+                <th>Ability</th>
+                <th>Hit Time(s)</th>
+                <th>Cooldown</th>
+                <th>Duration</th>
+                <th>Damage %</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${na.secondary.map(s => `
+                <tr>
+                  <td><strong>${esc(s.name)}</strong> ${s.isMyth ? '<span class="tag-pill tag-myth">Myth</span>' : ''}</td>
+                  <td class="num col-code">${s.hitTimes.map(fmtSec).join(', ')}</td>
+                  <td class="num">${s.cooltime != null ? `${s.cooltime}s` : '—'}</td>
+                  <td>${fmtSec(s.duration)}</td>
+                  <td class="num">${s.dpsPct != null ? fmtPct(s.dpsPct) : 'Utility'}</td>
+                  <td>${s.buff ? `<span class="tag-pill tag-buff">${esc(s.buff)}</span>` : esc(s.damageType)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : '';
+
+    return `
+      <article class="action-card${collapsed ? ' is-collapsed' : ''}" data-section-card="normal">
+        <div class="action-head-bar" data-toggle-section="normal">
+          <div class="action-head-left">
+            <div class="action-kicker">Normal Attack · ${esc(loadout.weaponName)}</div>
+            <h3>
+              ${esc(na.mode)} Attack
+              <span class="tag-pill tag-type">${esc(na.damageType)}</span>
+              ${na.stageCount > 1 ? `<span class="tag-pill tag-chain">${na.stageCount}-stage combo</span>` : ''}
+              ${na.secondary && na.secondary.length ? `<span class="tag-pill tag-buff">+${na.secondary.length} Secondary / Role</span>` : ''}
+            </h3>
+          </div>
+          <div class="action-head-right">
+            <span class="collapse-summary">${summaryText}</span>
+            <button type="button" class="collapse-btn" data-toggle-section="normal" aria-expanded="${!collapsed}">
+              <span class="collapse-chevron">▾</span> ${collapsed ? 'Expand' : 'Collapse'}
+            </button>
+          </div>
+        </div>
+
+        <div class="action-body">
+          <div class="kpi-row">
+            <div class="kpi highlight"><span class="kpi-label">${na.mode === 'Continuous' ? 'Hit Interval' : 'First Hit'}</span><span class="kpi-value">${na.mode === 'Continuous' ? `${na.cycleDuration.toFixed(3)}s` : fmtSec(first.resolvedTime)}</span><span class="kpi-sub">${na.mode === 'Continuous' && na.fireRate ? `~${na.fireRate} hits/sec` : `${esc(na.mode)} mode`}</span></div>
+            <div class="kpi"><span class="kpi-label">Cycle Length</span><span class="kpi-value">${fmtSec(na.cycleDuration)}</span><span class="kpi-sub">${ticks.length} hit${ticks.length > 1 ? 's' : ''} / cycle</span></div>
+            <div class="kpi"><span class="kpi-label">Cycle Damage %</span><span class="kpi-value">${totalPct ? fmtPct(totalPct) : '—'}</span><span class="kpi-sub">Total DPS modifier</span></div>
+            <div class="kpi"><span class="kpi-label">Damage Type</span><span class="kpi-value">${esc(na.damageType)}</span><span class="kpi-sub">${na.distanceModel ? `Proj ${na.distanceModel.speed}t/s` : 'Direct / Melee'}</span></div>
+          </div>
+
+          ${na.mode !== 'Continuous' ? `
+            <div class="timeline-box">
+              <div class="timeline-header">
+                <span>Normal Attack Combo Timeline${na.distanceModel ? ` (at ${dist.toFixed(1)} tiles · ${esc(na.distanceModel.formula)})` : ''}</span>
+                <div class="timeline-legend">
+                  <span class="legend-item"><span class="dot dot-hit"></span>Normal hit</span>
+                  <span class="legend-item"><span class="dot dot-lock"></span>Full cycle (${fmtSec(na.cycleDuration)})</span>
+                </div>
+              </div>
+              ${renderTimelineTrack({
+                label: `${na.mode} sequence (from 0.00s)`,
+                rightLabel: `${ticks.length} hit${ticks.length > 1 ? 's' : ''} · cycle ${fmtSec(na.cycleDuration)}`,
+                ticks,
+                maxTime: maxScale,
+                delayOffset: 0,
+                controlDuration: na.cycleDuration,
+                showDelayBand: false
+              })}
+            </div>` : ''}
+
+          <div class="table-wrap">
+            <table class="timing-table">
+              <thead>
+                <tr>
+                  <th>Hit</th>
+                  <th>Stage</th>
+                  <th>Time</th>
+                  <th>Δ Prev</th>
+                  <th>Damage % (DPS)</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+
+          ${secHtml}
+
+          ${na.notes && na.notes.length ? `<ul class="notes-list">${na.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+          <div class="source-foot">Actions: ${na.actionNames.map(a => `<code>${esc(a)}</code>`).join(', ')}</div>
         </div>
       </article>`;
   }
@@ -894,7 +1036,7 @@
         </div>
       </div>` : '';
 
-    const allCollapsed = state.collapsed.chain && state.collapsed.ws && state.collapsed.ls;
+    const allCollapsed = state.collapsed.chain && state.collapsed.ws && state.collapsed.ls && state.collapsed.normal;
     const sectionBatchControl = `
       <div class="control-group">
         <button type="button" class="btn-ghost" id="toggle-all-sections">${allCollapsed ? 'Expand all skills' : 'Collapse all skills'}</button>
@@ -943,6 +1085,7 @@
         ${renderChainCard(hero, loadout, dist, myth)}
         ${renderWeaponSkillCard(hero, loadout, dist, myth)}
         ${renderLeaderSkillCard(hero, loadout, dist)}
+        ${renderNormalAttackCard(hero, loadout, dist)}
       </div>
     `;
 
@@ -970,10 +1113,11 @@
     const toggleAllBtn = document.getElementById('toggle-all-sections');
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener('click', () => {
-        const next = !(state.collapsed.chain && state.collapsed.ws && state.collapsed.ls);
+        const next = !(state.collapsed.chain && state.collapsed.ws && state.collapsed.ls && state.collapsed.normal);
         state.collapsed.chain = next;
         state.collapsed.ws = next;
         state.collapsed.ls = next;
+        state.collapsed.normal = next;
         renderWorkspace();
       });
     }
@@ -1025,7 +1169,8 @@
         actionsBox.innerHTML =
           renderChainCard(hero, loadout, newDist, myth) +
           renderWeaponSkillCard(hero, loadout, newDist, myth) +
-          renderLeaderSkillCard(hero, loadout, newDist);
+          renderLeaderSkillCard(hero, loadout, newDist) +
+          renderNormalAttackCard(hero, loadout, newDist);
         bindActionEvents();
       }
       renderTeamChainOverview();
