@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Raid DB · Guardian Atlas</title>
+  <meta name="description" content="Guild Raid action timing database for all Guardian Tales heroes. Inspect hit-by-hit Weapon Skill, Leader Skill, and Chain Skill timings (in-game chain declare delay and raw code values) for up to 4 heroes.">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="visual.css">
+  <link rel="stylesheet" href="raid-db.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <script src="site-nav.js?v=322b9755f324" defer></script>
+  <script src="raid-db.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <a class="brand" href="home.html"><img class="atlas-logo" src="logo.svg" width="28" height="28" alt=""><strong>GUARDIAN ATLAS</strong></a>
+    <nav>
+      <a href="characters.html">Characters</a>
+      <a href="index.html">Data tables</a>
+      <a href="visual.html">Artwork</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="raid-db-page">
+    <p class="eyebrow">GUILD RAID TIMING REFERENCE · GAME DATA 3.58.0</p>
+    <h1>Raid DB</h1>
+    <p class="intro">Select up to <strong>4 heroes</strong> to inspect exact hit-by-hit timings for their <strong>Chain Skill</strong>, <strong>Weapon Skill</strong>, and <strong>Leader Skill</strong> extracted from the game’s Lua scripts, Unity action graphs, and battle tables — defaulting to real in-game Guild Raid timings with the universal Chain declare delay.</p>
+
+    <details class="delay-explainer">
+      <summary>How Chain Skill delay works in Guild Raid (<strong>+0.35s</strong> in-game clock / <strong>+0.70s</strong> real time)</summary>
+      <div class="delay-explainer-body">
+        <p>When you tap a hero’s Chain Skill icon in Raid, <code>SupportBattleAction.DeclaringState</code> runs a universal declare window before the hero’s action starts (<code>OnStart</code> at <code>0.00s</code>):</p>
+        <ul>
+          <li><strong>Slow-mo phase:</strong> <code>0.15s</code> on the in-game clock at <code>0.3×</code> speed (<code>0.50s</code> real time)</li>
+          <li><strong>Post-slow wind-up:</strong> <code>0.20s</code> on the in-game clock at <code>1.0×</code> speed (<code>0.20s</code> real time)</li>
+          <li><strong>Total delay added to Chain Skill ticks:</strong> <strong><code>+0.35s</code> in-game</strong> (<code>+0.70s</code> real time). Because boss ailment timers tick on the in-game clock, tap the chain when at least <code>0.35s + Ailment Hit</code> remains on the boss.</li>
+          <li><strong>Weapon Skills &amp; Myth Leader Skills</strong> do <em>not</em> have this <code>+0.35s</code> delay (Myth cut-ins pause the battle clock while playing).</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="team-bar" aria-label="Selected raid team">
+      <div class="team-bar-head">
+        <div>
+          <h2>Selected Team <span id="team-count" class="count-pill">0 / 4</span></h2>
+          <p class="subnote" id="team-hint">Pick up to 4 heroes below to open their timing tabs.</p>
+        </div>
+        <div class="team-bar-actions">
+          <button type="button" id="toggle-roster-btn" class="btn-ghost" aria-expanded="true">Hide hero roster</button>
+          <button type="button" id="clear-team-btn" class="btn-ghost" disabled>Clear team</button>
+        </div>
+      </div>
+      <div id="team-slots" class="team-slots"></div>
+    </section>
+
+    <section id="selector-section" class="selector-section" aria-label="Hero roster">
+      <div class="selector-head">
+        <div>
+          <h2>Hero Roster <span id="roster-count" class="beta-tag">Loading…</span></h2>
+        </div>
+        <div class="selector-filters">
+          <input id="hero-search" type="search" placeholder="Search hero, element, chain…" aria-label="Filter heroes">
+          <select id="element-filter" aria-label="Filter by element">
+            <option value="all">All elements</option>
+          </select>
+          <select id="tier-filter" aria-label="Filter by rarity or Myth">
+            <option value="all">All heroes</option>
+            <option value="myth">Myth only</option>
+            <option value="unique">Unique (3★)</option>
+            <option value="rare">Rare (2★)</option>
+          </select>
+          <select id="trigger-filter" aria-label="Filter by chain trigger">
+            <option value="all">Any chain start</option>
+            <option value="All">Starts from All</option>
+            <option value="Down">Starts from Down</option>
+            <option value="Airborne">Starts from Airborne</option>
+            <option value="Injured">Starts from Injured</option>
+          </select>
+        </div>
+      </div>
+      <div class="hero-grid-scroll">
+        <div id="hero-grid" class="hero-grid" role="list"></div>
+      </div>
+      <p id="selector-status" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="timing-workspace" class="timing-workspace" aria-label="Hero action timings" hidden>
+      <div id="team-chain-overview" class="chain-overview"></div>
+      <div class="hero-tabs-wrap">
+        <div id="hero-tabs" class="hero-tabs" role="tablist" aria-label="Selected heroes"></div>
+      </div>
+      <div id="hero-panel" class="hero-panel" role="tabpanel"></div>
+    </section>
+
+    <section id="empty-workspace" class="empty-workspace">
+      <p>Select a hero above to view their hit-by-hit Chain Skill, Weapon Skill, and Leader Skill timings.</p>
+    </section>
+  </main>
+</body>
+</html>
